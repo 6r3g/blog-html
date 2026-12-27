@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="author" content="6r3g">
+<meta name="description" content="Clean and simple blog">
+<meta name="keywords" content="bash, domain, dns, dig, whois, parallel, rdap">
+<title>À la recherche du domaine disponible | BLOG.6R3G.FR</title>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.min.90a2fbb3a1e868c2a3b4f7c3209b7f66575418c52679083333b12a1d0c164bc9.css" integrity="sha256-kKL7s6HoaMKjtPfDIJt/ZldUGMUmeQgzM7EqHQwWS8k=">
+
+<style type="text/css" media="screen">
+  @media (prefers-color-scheme: dark) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #333333; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #a8a8a8; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #ffffff; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #a8a8a8; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #8fd19e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #f2b46d; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #c9aefc; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #e8c886; }
+/* Diff */ .chroma .gd { color: #ff8f86; } .chroma .gi { color: #8fd19e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #a8a8a8; user-select: none; }
+
+  }
+  @media (prefers-color-scheme: light) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #e3e3e3; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #595959; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #000000; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #595959; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #0b5a1e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #8a3a00; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #5b2a86; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #6b4a00; }
+/* Diff */ .chroma .gd { color: #a30000; } .chroma .gi { color: #0b5a1e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #595959; user-select: none; }
+ 
+  }
+</style>
+<style>
+   
+  :root { --label-figure: "Figure"; --label-colon: " :"; }
+</style>
+<link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
+</head>
+<body>
+<header>
+<div>
+	<a class="title" href="/">BLOG.6R3G.FR</a>
+  </div>
+  <div>
+  
+  
+  <nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger" aria-label="Menu">☰</label>
+  <ul class="nav-links"><li><a class="menu" href="/">BLOG</a></li><li><a class="menu" href="https://notes.6r3g.fr/">NOTES</a></li></ul>
+</nav>
+
+</div>
+</header>
+<main><article>
+    <section class="rfc-front">
+	<div class="rfc-header">
+		<div>
+			<div>Statut : PUBLIÉ</div>
+			<div>Aussi en : Null</div>
+			<div>Catégorie : Null</div>
+		</div>
+		<div class="right">
+			<div>6r3g</div>
+			<div>février 2025</div>
+			<div>Série : Null</div>
+		</div>
+	</div>
+
+	<h1 class="rfc-title">À la recherche du domaine disponible</h1>
+<ul class="tags post-tags">
+  <li><a href="/tags/bash/">#bash</a></li>
+  <li><a href="/tags/domain/">#domain</a></li>
+  <li><a href="/tags/dns/">#dns</a></li>
+  <li><a href="/tags/dig/">#dig</a></li>
+  <li><a href="/tags/whois/">#whois</a></li>
+  <li><a href="/tags/parallel/">#parallel</a></li>
+  <li><a href="/tags/rdap/">#rdap</a></li>
+</ul>
+	<h2 class="nocount" id="status">Statut de ce document</h2>
+	<p>Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme.
+	</p>
+	<h2 class="nocount" id="copyright">Droits d’auteur</h2>
+	<p>6r3g © 2026</p>
+	<h2 class="nocount" id="toc">Table des matières</h2>
+<nav class="toc" aria-label="Table des matières">
+<a class="l2" href="#v%c3%a9rifier-la-disponibilit%c3%a9-dun-seul-domaine"><span class="t">1.  Vérifier la disponibilité d&rsquo;un seul domaine</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#avec-la-commande-whois-lent-mais-s%c3%bbr"><span class="t">1.1.  Avec la commande &lsquo;whois&rsquo; (lent mais sûr)</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#avec-la-commande-dig-rapide-mais-moins-s%c3%bbr"><span class="t">1.2.  Avec la commande &lsquo;dig&rsquo; (rapide mais moins sûr)</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#g%c3%a9n%c3%a9rer-des-listes-de-noms"><span class="t">2.  Générer des listes de noms</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#v%c3%a9rifier-la-disponibilit%c3%a9-de-ma-liste-de-noms"><span class="t">3.  Vérifier la disponibilité de ma liste de noms</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#un-premier-tri-avec-dig"><span class="t">3.1.  Un premier tri avec &lsquo;dig&rsquo;</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#la-liste-finale-avec-whois"><span class="t">3.2.  La liste finale avec &lsquo;whois&rsquo;</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#optimisation-du-traitement"><span class="t">4.  Optimisation du traitement</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#parall%c3%a9liser-le-whois"><span class="t">4.1.  Paralléliser le whois</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#rdap-en-alternative-au-whois"><span class="t">4.2.  RDAP en alternative au WHOIS</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+</nav>
+</section>
+
+<section class="content">
+	<h1 id="à-la-recherche-du-domaine-disponible-">À la recherche du domaine disponible !<a class="pil" href="#%c3%a0-la-recherche-du-domaine-disponible-" aria-label="Lien vers cette section">§</a></h1><p>Je cherchais un domaine court en .fr pour mes labs ou autre, je vais sur <a href="https://expireddomains.net" target="_blank" rel="noopener">expireddomains.net</a> pour voir ceux qui ont été supprimés récemment ou moins récemment, au moins pour avoir des idées, mais je n&rsquo;ai pas tout finalement car ceux qui n&rsquo;ont pas été déposés n&rsquo;apparaissent évidement pas&hellip; je me suis dit que j&rsquo;allais vérifier par moi même.</p>
+<h2 id="vérifier-la-disponibilité-dun-seul-domaine">Vérifier la disponibilité d&rsquo;un seul domaine<a class="pil" href="#v%c3%a9rifier-la-disponibilit%c3%a9-dun-seul-domaine" aria-label="Lien vers cette section">§</a></h2><h3 id="avec-la-commande-whois-lent-mais-sûr">Avec la commande &lsquo;whois&rsquo; (lent mais sûr)<a class="pil" href="#avec-la-commande-whois-lent-mais-s%c3%bbr" aria-label="Lien vers cette section">§</a></h3><p>Il suffit de passer le domaine en argument de la commande <code>whois</code>, et selon la réponse on est fixé sur la disponibilité du nom.  Dans le cas où le nom est déjà pris, la réponse se fait un peu attendre après quelques requêtes (rate limit oblige&hellip;) et les informations relatives au domaine s&rsquo;affiche,</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">time</span> <span class="nf">whois</span> abc.fr
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span>
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span> This is the AFNIC Whois server.
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span>
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span> complete date format: YYYY-MM-DDThh:mm:ssZ
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span>
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span> Rights restricted by copyright.
+</span></span><span class="line"><span class="cl"><span class="nf">...</span><span class="nv">&lt;snip&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">domain:</span>                        abc.fr
+</span></span><span class="line"><span class="cl"><span class="nf">status:</span>                        ACTIVE
+</span></span><span class="line"><span class="cl"><span class="nf">...</span><span class="nv">&lt;snip&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">&gt;&gt;</span><span class="o">&gt;</span> Last <span class="nf">update</span> of WHOIS database: 2025-02-18T12:53:28.937621Z <span class="o">&lt;&lt;&lt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">real</span>	0m5.242s
+</span></span><span class="line"><span class="cl"><span class="nf">user</span>	0m0.003s
+</span></span><span class="line"><span class="cl"><span class="nf">sys</span>	0m0.001s
+</span></span></code></pre></div><p>Dans le cas où le nom est disponible, la réponse arrive (pas beaucoup plus vite, toujours à cause de la pénalité de 5s) avec moins d&rsquo;informations, mais surtout avec un <code>%% NOT FOUND</code> qui va nous servir à identifier les noms disponibles.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">time</span> <span class="nf">whois</span> mzp.fr
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span>
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span> This is the AFNIC Whois server.
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span>
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span> complete date format: YYYY-MM-DDThh:mm:ssZ
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span>
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span> Rights restricted by copyright.
+</span></span><span class="line"><span class="cl"><span class="nf">...</span><span class="nv">&lt;snip&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">%%</span> NOT FOUND
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">&gt;&gt;</span><span class="o">&gt;</span> Last <span class="nf">update</span> of WHOIS database: 2025-02-18T13:29:24.305118Z <span class="o">&lt;&lt;&lt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">real</span>	0m5.133s
+</span></span><span class="line"><span class="cl"><span class="nf">user</span>	0m0.003s
+</span></span><span class="line"><span class="cl"><span class="nf">sys</span>	0m0.001s
+</span></span></code></pre></div><h3 id="avec-la-commande-dig-rapide-mais-moins-sûr">Avec la commande &lsquo;dig&rsquo; (rapide mais moins sûr)<a class="pil" href="#avec-la-commande-dig-rapide-mais-moins-s%c3%bbr" aria-label="Lien vers cette section">§</a></h3><p>Cette commande permet d&rsquo;obtenir différentes informations relatives au nom de domaine, principalement les types d&rsquo;enregistrement existant.</p>
+<p>Je me dis que si le domaine est pris, il a forcément au moins un enregistrement de type <code>NS</code> pour savoir qui fait autorité pour ce nom.</p>
+<p>Le problème c&rsquo;est que c&rsquo;est fiable uniquement pour les domaines existant, si il y a un NS c&rsquo;est forcément que le domaine existe, mais si il n&rsquo;y a pas de NS ça ne veut pas forcément dire que le domaine est disponible.  On peut tout a fait enregistrer un domaine chez un registrar et ne créer aucun enregistrement (ou supprimer ceux automatiquement créés par le registrar à l&rsquo;enregistrement).</p>
+<p>En revanche, le <code>dig</code> est beaucoup plus rapide que le <code>whois</code> car il s&rsquo;agit de requêtes DNS et non plus de requêtes WHOIS sujettes à une limite.</p>
+<p>Pour un domaine existant on a bien une réponse pour ses <code>NS</code></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">dig</span> @8.8.8.8 abc.fr NS
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">;</span> <span class="o">&lt;&lt;</span><span class="o">&gt;&gt;</span> <span class="sh">DiG</span> 9.18.33-1~deb12u2-Debian <span class="o">&lt;&lt;</span><span class="o">&gt;&gt;</span> <span class="sh">@8.8.8.8</span> abc.fr <span class="nf">NS</span>
+</span></span><span class="line"><span class="cl"><span class="sh">; (1 server found)</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; global options: +cmd</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; Got answer:</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NOERROR, id: 35506</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1</span>
+</span></span><span class="line"><span class="cl"><span class="sh">...&lt;snip&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="sh"></span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; ANSWER SECTION:</span>
+</span></span><span class="line"><span class="cl"><span class="sh">abc.fr.			12917	IN	NS	dns11.ovh.net.</span>
+</span></span><span class="line"><span class="cl"><span class="sh">abc.fr.			12917	IN	NS	ns11.ovh.net.</span>
+</span></span><span class="line"><span class="cl"><span class="sh">...&lt;snip&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="sh"></span>
+</span></span><span class="line"><span class="cl"><span class="sh">real	0m0.190s</span>
+</span></span><span class="line"><span class="cl"><span class="sh">user	0m0.000s</span>
+</span></span><span class="line"><span class="cl"><span class="sh">sys	0m0.015s</span>
+</span></span></code></pre></div><p>et pour un domaine inexistant pas d&rsquo;enregistrement NS</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">dig</span> @8.8.8.8 mzp.fr NS
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="o">;</span> <span class="o">&lt;&lt;</span><span class="o">&gt;&gt;</span> <span class="sh">DiG</span> 9.18.33-1~deb12u2-Debian <span class="o">&lt;&lt;</span><span class="o">&gt;&gt;</span> <span class="sh">@8.8.8.8</span> mzp.fr <span class="nf">NS</span>
+</span></span><span class="line"><span class="cl"><span class="sh">; (1 server found)</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; global options: +cmd</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; Got answer:</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; -&gt;&gt;HEADER&lt;&lt;- opcode: QUERY, status: NXDOMAIN, id: 55382</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 1, ADDITIONAL: 1</span>
+</span></span><span class="line"><span class="cl"><span class="sh"></span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; OPT PSEUDOSECTION:</span>
+</span></span><span class="line"><span class="cl"><span class="sh">; EDNS: version: 0, flags:; udp: 512</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; QUESTION SECTION:</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;mzp.fr.				IN	NS</span>
+</span></span><span class="line"><span class="cl"><span class="sh"></span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; AUTHORITY SECTION:</span>
+</span></span><span class="line"><span class="cl"><span class="sh">fr.			600	IN	SOA	a.nic.fr. dnsmaster.afnic.fr. 2240793527 3600 1800 1209600 600</span>
+</span></span><span class="line"><span class="cl"><span class="sh"></span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; Query time: 51 msec</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; SERVER: 8.8.8.8#53(8.8.8.8) (UDP)</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; WHEN: Tue Feb 18 14:06:11 CET 2025</span>
+</span></span><span class="line"><span class="cl"><span class="sh">;; MSG SIZE  rcvd: 93</span>
+</span></span><span class="line"><span class="cl"><span class="sh"></span>
+</span></span><span class="line"><span class="cl"><span class="sh">real	0m0.081s</span>
+</span></span><span class="line"><span class="cl"><span class="sh">user	0m0.013s</span>
+</span></span><span class="line"><span class="cl"><span class="sh">sys	0m0.001s</span>
+</span></span></code></pre></div><h2 id="générer-des-listes-de-noms">Générer des listes de noms<a class="pil" href="#g%c3%a9n%c3%a9rer-des-listes-de-noms" aria-label="Lien vers cette section">§</a></h2><p>Dans mon cas je cherche un domaine en 3 lettres (pas de nombres ni de caractères spéciaux) en .fr.  On peut générer une liste de toutes les possibilités avec un petit <code>printf</code>.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">printf</span> <span class="s2">&#34;%s\n&#34;</span> {a..z}{a..z}{a..z}.fr <span class="o">|</span> <span class="nf">tee</span> all3letters-fr.txt
+</span></span><span class="line"><span class="cl"><span class="nf">aaa.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">aab.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">aac.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">...</span><span class="nv">&lt;snip&gt;</span>...
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">wc</span> <span class="l">-l</span> all3letters-fr.txt
+</span></span><span class="line"><span class="cl"><span class="nf">17576</span> all3letters-fr.txt
+</span></span></code></pre></div><p>Ok, mais c&rsquo;est un peu long pour les tests, on peut aussi faire une petite liste : disons qui commence par xa*.fr</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">printf</span> <span class="s2">&#34;%s\n&#34;</span> xa{a..z}.fr <span class="o">|</span> <span class="nf">tee</span> xa3letters-fr.txt 
+</span></span><span class="line"><span class="cl"><span class="nf">xaa.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">xab.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">xac.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">...</span><span class="nv">&lt;snip&gt;</span>...
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">wc</span> <span class="l">-l</span> xa3letters-fr.txt
+</span></span><span class="line"><span class="cl"><span class="nf">26</span> xa3letters-fr.txt
+</span></span></code></pre></div><p>D&rsquo;ailleurs on peut générer une liste plus personnalisée si on souhaite des noms prononçable : par exemple qui commence par une consonne avec une voyelle au milieu et qui se termine par x, ça donnerait :</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">printf</span> <span class="s2">&#34;%s\n&#34;</span> {b,c,d,f,g,h,j,k,l,m,n,p,q,r,s,t,v,w,x,z}{a,e,i,o,u,y}x.fr <span class="o">|</span> <span class="nf">tee</span> pro3letters-fr.txt 
+</span></span><span class="line"><span class="cl"><span class="nf">bax.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">bex.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">bix.fr</span>
+</span></span><span class="line"><span class="cl"><span class="nf">...</span><span class="nv">&lt;snip&gt;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">wc</span> <span class="l">-l</span> pro3letters-fr.txt
+</span></span><span class="line"><span class="cl"><span class="nf">120</span> pro3letters-fr.txt
+</span></span></code></pre></div><h2 id="vérifier-la-disponibilité-de-ma-liste-de-noms">Vérifier la disponibilité de ma liste de noms<a class="pil" href="#v%c3%a9rifier-la-disponibilit%c3%a9-de-ma-liste-de-noms" aria-label="Lien vers cette section">§</a></h2><p>Vu les tests réalisés avec les commandes <code>whois</code> et <code>dig</code>, en accord avec moi-même, je choisi de les unir pour raccourcir le temps de traitement.</p>
+<ol>
+<li>avec dig, on va exclure tout les domaines de la liste qui ont un enregistrement de type <code>NS</code> car c&rsquo;est forcément qu&rsquo;ils ne sont pas disponibles à l&rsquo;enregistrement,</li>
+<li>ensuite avec <code>whois</code>, on va vérifier le reliquat pour ne retenir que ceux dont la réponse contient <code>%% NOT FOUND</code> et sont donc disponibles.</li>
+</ol>
+<p>a raison de 5s pour un <code>whois</code> et de 0,2s pour un <code>dig</code>, si on peut exclure un bon nombre des 17576 possibilités ce sera déjà ça de pris.</p>
+<p>un <code>whois</code> sur les 17576 possibilités prendrait en théorie 17576x5=87880s soit un peu plus de 24h&hellip;si mon ip n&rsquo;est pas bannie avant.</p>
+<p>un <code>dig</code> sur les mêmes possibilités, en théorie prendrait 17576 x 0,2 = 3515s soit environ 1h.</p>
+<p>On aurait donc le temps de faire 24 dig pour 1 whois&hellip;</p>
+<h3 id="un-premier-tri-avec-dig">Un premier tri avec &lsquo;dig&rsquo;<a class="pil" href="#un-premier-tri-avec-dig" aria-label="Lien vers cette section">§</a></h3><p>Je fais une boucle sur ma liste précédemment créée, en demandant une réponse courte. Si la variable $result n&rsquo;est pas vide le domaine est pris, sinon j&rsquo;alimente ma liste en sortie.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="k">for</span> <span class="nv">dom</span> <span class="k">in</span> <span class="o">$(</span><span class="nf">cat</span> all3letters-fr.txt<span class="o">)</span><span class="o">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">result</span>=<span class="o">$(</span><span class="nf">dig</span> @8.8.8.8 <span class="nv">$dom</span> NS +short <span class="o">|</span> <span class="nf">head</span> <span class="l">-n</span> 1<span class="o">)</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nf">[</span> ! <span class="l">-z</span> <span class="nv">$result</span> ]<span class="o">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">	    <span class="nf">continue</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span> 
+</span></span><span class="line"><span class="cl">	    <span class="nf">echo</span> <span class="s2">&#34;$dom&#34;</span> <span class="o">&gt;&gt;</span> all3letters-fr-digns.txt<span class="o">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">fi</span>
+</span></span><span class="line"><span class="cl">    <span class="k">done</span>
+</span></span></code></pre></div><p>J&rsquo;obtiens une liste un peu plus raisonnable, en divisant par 5 les possibilités : on passe de 17576 à 3212 !</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">wc</span> <span class="l">-l</span> all3letters-fr.txt 
+</span></span><span class="line"><span class="cl"><span class="nf">17576</span> all3letters-fr.txt
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">wc</span> <span class="l">-l</span> all3letters-fr-digns.txt 
+</span></span><span class="line"><span class="cl"><span class="nf">3212</span> all3letters-fr-digns.txt
+</span></span></code></pre></div><h3 id="la-liste-finale-avec-whois">La liste finale avec &lsquo;whois&rsquo;<a class="pil" href="#la-liste-finale-avec-whois" aria-label="Lien vers cette section">§</a></h3><p>Pareil, une boucle sur la liste obtenue précédemment en sortie de <code>dig</code></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="k">for</span> <span class="nv">dom</span> <span class="k">in</span> <span class="o">$(</span><span class="nf">cat</span> all3letters-fr-digns.txt<span class="o">)</span><span class="o">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">whois</span> <span class="nv">$dom</span> <span class="o">|</span> <span class="nf">grep</span> <span class="l">-qc</span> <span class="s1">&#39;%% NOT FOUND&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">result</span>=<span class="nv">$?</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nf">[</span> <span class="nv">$result</span> = 1 ]<span class="o">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">	    <span class="nf">continue</span>
+</span></span><span class="line"><span class="cl">    <span class="k">else</span> 
+</span></span><span class="line"><span class="cl">	    <span class="nf">echo</span> <span class="s2">&#34;$dom&#34;</span> <span class="o">&gt;&gt;</span> all3letters-fr-whoisdispo.txt<span class="o">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">fi</span>
+</span></span><span class="line"><span class="cl">	<span class="k">done</span>
+</span></span></code></pre></div><p>et j&rsquo;obtiens la liste dans laquelle faire mes emplettes avec quand même encore 1820 noms de domaine en 3 lettres de disponible sur le .fr &hellip;</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">wc</span> <span class="l">-l</span> all3letters-fr-whoisdispo.txt
+</span></span><span class="line"><span class="cl"><span class="nf">1820</span> all3letters-fr-whoisdispo.txt
+</span></span></code></pre></div><h2 id="optimisation-du-traitement">Optimisation du traitement<a class="pil" href="#optimisation-du-traitement" aria-label="Lien vers cette section">§</a></h2><p>ça pourrait s&rsquo;arrêter là, j&rsquo;ai ce que je voulais finalement.  Mais on est passé de 24h de whois à 1h de dig et 5h de whois (soit 6h&hellip;), c&rsquo;est mieux mais est-ce qu&rsquo;on ne pourrait pas paralléliser le traitement pour voir si on peut descendre encore ?  Car autant sur le dig ça va mais sur le whois&hellip; c&rsquo;est très lent du fait des pénalités de 5s à chaque requête.</p>
+<h3 id="paralléliser-le-whois">Paralléliser le whois<a class="pil" href="#parall%c3%a9liser-le-whois" aria-label="Lien vers cette section">§</a></h3><p>J&rsquo;envisage deux solutions, soit GNU/Parallel, soit lancer chaque check dans un job.  Je pars sur l&rsquo;option <code>parallel</code> et limiter à 5 threads.  Les pénalités semblant être appliquées sur chaque requête et non pas par IP globalement, je peux donc faire 5 requêtes en même temps et n&rsquo;attendre que 5s pour avoir 5 réponses.</p>
+<p>Après lecture de la <a href="https://www.gnu.org/software/parallel/parallel_tutorial.html#no-command-means-arguments-are-commands" target="_blank" rel="noopener">doc</a> , il s&rsquo;agit au final de créer une fonction, de la passer à <code>parallel</code> en spécifiant sur combien de threads paralléliser (-j 5) et que la liste à parcourir pour le paramètre attendue par la fonction (-a).</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nf">fncheck</span><span class="o">(</span><span class="o">)</span> {
+</span></span><span class="line"><span class="cl">    <span class="nf">whois</span> <span class="nv">$1</span> <span class="o">|</span> <span class="nf">grep</span> <span class="l">-qc</span> <span class="s1">&#39;%% NOT FOUND&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">result</span>=<span class="nv">$?</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="nf">[</span> <span class="nv">$result</span> = 0 ]<span class="o">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">    <span class="nf">echo</span> <span class="s2">&#34;$1&#34;</span> <span class="o">&gt;&gt;</span> all3letters-fr-whoisdispo.txt<span class="o">;</span>
+</span></span><span class="line"><span class="cl">    <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="k">}</span>
+</span></span><span class="line"><span class="cl"><span class="nf">export</span> <span class="l">-f</span> fncheck
+</span></span><span class="line"><span class="cl"><span class="nf">parallel</span> <span class="l">-j</span> 5 <span class="l">-a</span> all3letters-fr-digns.txt fncheck
+</span></span></code></pre></div><p>c&rsquo;est beaucoup mieux on divise donc le temps de traitement par 5, soit moins d&rsquo;une heure au bout du compte !</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">time</span> <span class="nf">./checkdomwhois-parallel.sh</span> 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nf">real</span>	54m56.297s
+</span></span><span class="line"><span class="cl"><span class="nf">user</span>	0m19.344s
+</span></span><span class="line"><span class="cl"><span class="nf">sys</span>	0m18.070s
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">wc</span> <span class="l">-l</span> all3letters-fr-whoisdispo.txt
+</span></span><span class="line"><span class="cl"><span class="nf">1820</span> all3letters-fr-whoisdispo.txt
+</span></span></code></pre></div><h3 id="rdap-en-alternative-au-whois">RDAP en alternative au WHOIS<a class="pil" href="#rdap-en-alternative-au-whois" aria-label="Lien vers cette section">§</a></h3><p>Mais comme il faut vivre avec son temps, il vaut peut-être mieux préférer l&rsquo;utilisation du protocole <a href="https://www.icann.org/rdap" target="_blank" rel="noopener">RDAP</a> dans ce cas là&hellip;</p>
+<p>Je ne connaissais pas et suis tombé dessus en cherchant je ne sais plus quoi&hellip; ça pourrait être plus adapté à l&rsquo;exercice, car servi au travers de HTTP avec des données au format JSON.  Mais ça ne change pas grand chose en terme de performance, les 10 premières requêtes étant rapides mais une pénalité s&rsquo;applique sur les suivantes, donc obliger de paralléliser également.</p>
+<p>Comme dans mon cas je cherche un .fr je peux directement requêter le rdap du nic.  Quand un domaine existe on obtient un 200 avec les informations relatives au domaine et si il n&rsquo;existe pas on obtient un 404.</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">curl</span> <span class="l">-s</span> <span class="l">-w</span> <span class="s2">&#34;%{http_code}\n&#34;</span> https://rdap.nic.fr/domain/abc.fr <span class="l">-o</span>  /dev/null
+</span></span><span class="line"><span class="cl"><span class="nf">200</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">curl</span> <span class="l">-s</span> <span class="l">-w</span> <span class="s2">&#34;%{http_code}\n&#34;</span> https://rdap.nic.fr/domain/mzp.fr <span class="l">-o</span> /dev/null
+</span></span><span class="line"><span class="cl"><span class="nf">404</span>
+</span></span></code></pre></div><p>Ça reste une option intéressante si on souhaite vérifier autre chose que la disponibilité du nom, les informations étant formatées en JSON donc plus facilement exploitable ensuite avec <code>jq</code>, par exemple.</p>
+</section>
+
+
+  </article>
+</main>
+<footer>
+  <div>
+    <div>
+      <br><span class="theme-info">
+        Propulsé par <a href="https://gohugo.io/">Hugo</a> avec <a href="https://github.com/6r3g/hugo-theme-rfcish">RFCish</a>
+      </span><span class="copyright">6r3g © 2026 </span></div>
+  </div>
+</footer>
+</body>
+</html>

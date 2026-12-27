@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="author" content="6r3g">
+<meta name="description" content="Clean and simple blog">
+<meta name="keywords" content="ad, tiering">
+<title>Un peu de Tiering AD | BLOG.6R3G.FR</title>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.min.90a2fbb3a1e868c2a3b4f7c3209b7f66575418c52679083333b12a1d0c164bc9.css" integrity="sha256-kKL7s6HoaMKjtPfDIJt/ZldUGMUmeQgzM7EqHQwWS8k=">
+
+<style type="text/css" media="screen">
+  @media (prefers-color-scheme: dark) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #333333; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #a8a8a8; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #ffffff; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #a8a8a8; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #8fd19e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #f2b46d; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #c9aefc; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #e8c886; }
+/* Diff */ .chroma .gd { color: #ff8f86; } .chroma .gi { color: #8fd19e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #a8a8a8; user-select: none; }
+
+  }
+  @media (prefers-color-scheme: light) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #e3e3e3; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #595959; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #000000; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #595959; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #0b5a1e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #8a3a00; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #5b2a86; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #6b4a00; }
+/* Diff */ .chroma .gd { color: #a30000; } .chroma .gi { color: #0b5a1e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #595959; user-select: none; }
+ 
+  }
+</style>
+<style>
+   
+  :root { --label-figure: "Figure"; --label-colon: " :"; }
+</style>
+<link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
+</head>
+<body>
+<header>
+<div>
+	<a class="title" href="/">BLOG.6R3G.FR</a>
+  </div>
+  <div>
+  
+  
+  <nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger" aria-label="Menu">☰</label>
+  <ul class="nav-links"><li><a class="menu" href="/">BLOG</a></li><li><a class="menu" href="https://notes.6r3g.fr/">NOTES</a></li></ul>
+</nav>
+
+</div>
+</header>
+<main><article>
+    <section class="rfc-front">
+	<div class="rfc-header">
+		<div>
+			<div>Statut : PUBLIÉ</div>
+			<div>Aussi en : Null</div>
+			<div>Catégorie : Null</div>
+		</div>
+		<div class="right">
+			<div>6r3g</div>
+			<div>octobre 2024</div>
+			<div>Série : Null</div>
+		</div>
+	</div>
+
+	<h1 class="rfc-title">Un peu de Tiering AD</h1>
+<ul class="tags post-tags">
+  <li><a href="/tags/ad/">#ad</a></li>
+  <li><a href="/tags/tiering/">#tiering</a></li>
+</ul>
+	<h2 class="nocount" id="status">Statut de ce document</h2>
+	<p>Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme.
+	</p>
+	<h2 class="nocount" id="copyright">Droits d’auteur</h2>
+	<p>6r3g © 2026</p>
+	<h2 class="nocount" id="toc">Table des matières</h2>
+<nav class="toc" aria-label="Table des matières">
+<a class="l2" href="#terminologie"><span class="t">1.  Terminologie</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#le-principe"><span class="t">2.  Le principe</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#introduction-au-mod%c3%a8le"><span class="t">3.  Introduction au modèle</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#application-macro-du-mod%c3%a8le"><span class="t">4.  Application macro du modèle</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+</nav>
+</section>
+
+<section class="content">
+	<h2 id="terminologie">Terminologie<a class="pil" href="#terminologie" aria-label="Lien vers cette section">§</a></h2><div class="table-wrap">
+<table>
+<thead>
+<tr><th>Terme</th><th>Définition</th></tr>
+</thead>
+<tbody>
+<tr><td>Tier 0 (T0)</td><td>Niveau le plus sensible car permet de contrôler tout les autres Tier</td></tr>
+<tr><td>Tier 1 (T1)</td><td>Niveau métier, les applications, bases de données, etc &hellip;</td></tr>
+<tr><td>Tier2 (T2)</td><td>Niveau utilisateur, gestion postes</td></tr>
+<tr><td>Dissémination d&rsquo;un secret</td><td>quasiment toute ouverture de session (interactive ou non) sauf de type réseau (logon type 3) <a href="https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/reference-tools-logon-types" target="_blank" rel="noopener">Doc</a> laisse une trace, un secret réutilisable sur le système destinataire de la connexion.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="le-principe">Le principe<a class="pil" href="#le-principe" aria-label="Lien vers cette section">§</a></h2><p>L&rsquo;administration en &ldquo;Niveau&rdquo; (Tier) permet de cloisonner les privilèges d&rsquo;administration entre ces différents niveaux (T0, T1 et T2) au travers de trois principes :</p>
+<ul>
+<li>Bloquer la dissémination de secrets sur les connexions descendantes (T0 -&gt; T1 -&gt; T2)</li>
+<li>Bloquer les connexions d&rsquo;administration ascendantes (T2 -&gt; T1 -&gt; T0)</li>
+<li>Déléguer finement et clairement les droits d&rsquo;administration et leur portée (OU)</li>
+</ul>
+<h2 id="introduction-au-modèle">Introduction au modèle<a class="pil" href="#introduction-au-mod%c3%a8le" aria-label="Lien vers cette section">§</a></h2><p>Le premier principe interdit la connexion d&rsquo;un compte appartenant à un Tier supérieur sur des machines appartenant à un Tier inférieur autrement que par une connexion de type réseau (logon type 3)</p>
+<p>Les deux premiers principes sont intimement liés et complémentaires,  on pourrait se dire que si le premier principe est strictement appliqué le deuxième n&rsquo;a pas lieu d&rsquo;être ? puisqu&rsquo;aucun secret permettant la connexion ascendante ne serait connu du tier inférieur.</p>
+<p>Mais non car sans le deuxième principe si je me place sur une machine d&rsquo;un Tier inférieur et que j&rsquo;ai en ma possession un secret réutilisable de type ticket Kerberos par exemple, qu&rsquo;est-ce qui m&rsquo;empêche de l&rsquo;utiliser à destination d&rsquo;une machine d&rsquo;un Tier supérieur pour consommer un service : ouverture de session, accès à un partage SMB fonctionnel ou technique (SYSVOL) ? Rien.</p>
+<p>La segmentation réseau n&rsquo;aura aucun effet à ce niveau là, les clients auront toujours besoin de contacter, par exemple, les contrôleurs de domaine pour ne citer qu&rsquo;eux  (Kerberos, SMB, LDAP) les communications ascendantes relatives à ces protocoles ne peuvent donc pas êtres filtrées.</p>
+<p>Les ressources d&rsquo;un Tier inférieur peuvent bien évidemment consommer des services fournis par des ressources d&rsquo;un Tier supérieur, sans cela un ordinateur T2 ne pourrait, par exemple, pas ouvrir de session sur un domaine servi par un ordinateur T0 ou bien encore accéder à une application web servie par un ordinateur T1.</p>
+<p>Le deuxième principe permet donc, dans un premier temps, de ne pas se reposer uniquement sur la discipline des administrateurs ou sur la bonne application de la GPO relative et de systématiquement bloquer toute possibilité de se servir d&rsquo;un de leur secret depuis un Tier inférieur pour ouvrir une session sur une machine d&rsquo;un Tier supérieur.</p>
+<p>De plus, dans un second temps, la dissémination d&rsquo;un secret ne viendra pas/plus forcément d&rsquo;un administrateur se connectant sur une machine d&rsquo;un Tier inférieur, il existe différentes techniques pour obtenir un secret d&rsquo;un autre compte depuis un Tier inférieur. (Kerberoasting, AS-REP Roasting, PrintNightmare, etc&hellip;) tous liés à des vulnérabilités, à des défauts de configuration ou à la combinaison des deux.</p>
+<p>L&rsquo;enjeu avec le Tiering est bien l&rsquo;isolation des différents niveaux, donc de faire en sorte que malgré ces vulnérabilités ou défauts de configuration (assumés ou non) le succès de ces techniques ne permettent pas de sortir du Tier dans lequel l&rsquo;attaquant a un pied. A priori le Tier 2, car le plus exposé aux utilisateurs, à internet et aux menaces potentielles. Au pire le Tier 1, via une vulnérabilité sur une application exposée à l&rsquo;extérieur par exemple.</p>
+<p>Enfin, le troisième principe relatif à la délégation des droits et à leur portée permet de faire respecter ces niveaux en créant : une structure d&rsquo;unité organisationnelle appropriée, des comptes et groupes de sécurité nécessaires à la vie du niveau et en déléguant la gestion du contenu, des politiques (GPO), &hellip; de ces OU aux comptes d&rsquo;administration en faisant partie.</p>
+<h2 id="application-macro-du-modèle">Application macro du modèle<a class="pil" href="#application-macro-du-mod%c3%a8le" aria-label="Lien vers cette section">§</a></h2><p>In-fine l&rsquo;application du modèle conduit à ce que :</p>
+<ul>
+<li>un serveur T0 ne doit être administré que par un compte T0 exclusivement depuis une station d&rsquo;administration  elle même T0,</li>
+<li>un serveur T1 ne doit être administré que par un compte T1 idéalement depuis une station d&rsquo;administration elle même T1,</li>
+<li>un poste T2 ne doit être administré que par un compte T2.</li>
+</ul>
+<p>Ensuite la descente de niveau doit être strictement encadrée, c&rsquo;est à dire que :</p>
+<ul>
+<li>un compte T0 ne devrait pas ouvrir de session sur un serveur T1 ou T2, ou alors uniquement via une méthode de connexion ne disséminant pas ses secrets.</li>
+<li>un compte T1 ne devrait pas ouvrir de session sur un serveur T2, ou alors uniquement via une méthode de connexion ne disséminant pas ses secrets.</li>
+</ul>
+<p>Enfin et surtout la remontée de niveau doit être impossible, c&rsquo;est à dire que :</p>
+<ul>
+<li>un compte d&rsquo;administration T2 ne peut pas ouvrir de session sur un serveur T1 ou T0</li>
+<li>un compte d&rsquo;administration T1 ne peut pas ouvrir de session sur un serveur T0</li>
+</ul>
+</section>
+
+
+  </article>
+</main>
+<footer>
+  <div>
+    <div>
+      <br><span class="theme-info">
+        Propulsé par <a href="https://gohugo.io/">Hugo</a> avec <a href="https://github.com/6r3g/hugo-theme-rfcish">RFCish</a>
+      </span><span class="copyright">6r3g © 2026 </span></div>
+  </div>
+</footer>
+</body>
+</html>

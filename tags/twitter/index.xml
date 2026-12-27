@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Twitter on BLOG.6R3G.FR</title>
+		<link>/tags/twitter/</link>
+		<description>Recent content in Twitter on BLOG.6R3G.FR</description>
+		<generator>Hugo</generator>
+		<language>fr-FR</language>
+		
+		
+		
+			<copyright>6r3g &amp;copy; 2026 </copyright>
+		
+		
+			<lastBuildDate>Wed, 15 Dec 2021 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/tags/twitter/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Garder une trace de mes likes et bookmarks dans Obsidian</title>
+				<link>/garder-trace-likes-bookmarks-obsidian/</link>
+				<pubDate>Wed, 15 Dec 2021 00:00:00 +0000</pubDate>
+				<guid>/garder-trace-likes-bookmarks-obsidian/</guid>
+				<description>&lt;h2 id=&#34;ma-réflexion&#34;&gt;Ma réflexion&lt;a class=&#34;pil&#34; href=&#34;#ma-r%c3%a9flexion&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Si comme moi vous utilisez beaucoup Twitter comme outil de veille, mais que vous perdez un temps fou à retourner dans votre profil, à scroller encore et encore pour retrouver une info que vous aviez liké&amp;hellip; vous ne savez plus quand.&lt;/p&gt;&#xA;&lt;p&gt;Que vous regardez/lisez certaines vidéos/articles en vitesse en vous disant : &amp;ldquo;dommage &amp;hellip;ça à l&amp;rsquo;air intérressant mais j&amp;rsquo;ai pas le temps, j&amp;rsquo;y reviendrai plus tard =&amp;gt; je like ou je bookmark et je passe à autre chose&amp;hellip;&amp;rdquo; mais qu&amp;rsquo;inévitablement ce like/bookmark tombe dans les lymbes de votre historique sans fond.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

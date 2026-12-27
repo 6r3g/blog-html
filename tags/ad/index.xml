@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Ad on BLOG.6R3G.FR</title>
+		<link>/tags/ad/</link>
+		<description>Recent content in Ad on BLOG.6R3G.FR</description>
+		<generator>Hugo</generator>
+		<language>fr-FR</language>
+		
+		
+		
+			<copyright>6r3g &amp;copy; 2026 </copyright>
+		
+		
+			<lastBuildDate>Tue, 08 Oct 2024 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/tags/ad/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Un peu de Tiering AD</title>
+				<link>/un-peu-de-tiering-ad/</link>
+				<pubDate>Tue, 08 Oct 2024 00:00:00 +0000</pubDate>
+				<guid>/un-peu-de-tiering-ad/</guid>
+				<description>&lt;h2 id=&#34;terminologie&#34;&gt;Terminologie&lt;a class=&#34;pil&#34; href=&#34;#terminologie&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h2&gt;&lt;div class=&#34;table-wrap&#34;&gt;&#xA;&lt;table&gt;&#xA;&lt;thead&gt;&#xA;&lt;tr&gt;&lt;th&gt;Terme&lt;/th&gt;&lt;th&gt;Définition&lt;/th&gt;&lt;/tr&gt;&#xA;&lt;/thead&gt;&#xA;&lt;tbody&gt;&#xA;&lt;tr&gt;&lt;td&gt;Tier 0 (T0)&lt;/td&gt;&lt;td&gt;Niveau le plus sensible car permet de contrôler tout les autres Tier&lt;/td&gt;&lt;/tr&gt;&#xA;&lt;tr&gt;&lt;td&gt;Tier 1 (T1)&lt;/td&gt;&lt;td&gt;Niveau métier, les applications, bases de données, etc &amp;hellip;&lt;/td&gt;&lt;/tr&gt;&#xA;&lt;tr&gt;&lt;td&gt;Tier2 (T2)&lt;/td&gt;&lt;td&gt;Niveau utilisateur, gestion postes&lt;/td&gt;&lt;/tr&gt;&#xA;&lt;tr&gt;&lt;td&gt;Dissémination d&amp;rsquo;un secret&lt;/td&gt;&lt;td&gt;quasiment toute ouverture de session (interactive ou non) sauf de type réseau (logon type 3) &lt;a href=&#34;https://learn.microsoft.com/en-us/windows-server/identity/securing-privileged-access/reference-tools-logon-types&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;Doc&lt;/a&gt; laisse une trace, un secret réutilisable sur le système destinataire de la connexion.&lt;/td&gt;&lt;/tr&gt;&#xA;&lt;/tbody&gt;&#xA;&lt;/table&gt;&#xA;&lt;/div&gt;&#xA;&lt;h2 id=&#34;le-principe&#34;&gt;Le principe&lt;a class=&#34;pil&#34; href=&#34;#le-principe&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;L&amp;rsquo;administration en &amp;ldquo;Niveau&amp;rdquo; (Tier) permet de cloisonner les privilèges d&amp;rsquo;administration entre ces différents niveaux (T0, T1 et T2) au travers de trois principes :&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Un &#34;popup&#34; dans la chaussure</title>
+				<link>/un-popup-dans-la-chaussure/</link>
+				<pubDate>Fri, 05 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/un-popup-dans-la-chaussure/</guid>
+				<description>&lt;h1 id=&#34;un-popup-dans-la-chaussure&#34;&gt;Un &amp;ldquo;popup&amp;rdquo; dans la chaussure&lt;a class=&#34;pil&#34; href=&#34;#un-popup-dans-la-chaussure&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h1&gt;&lt;p&gt;Un souci souvent rencontré dans la mise en place d&amp;rsquo;une authentification Kerberos sur une application web. Dans le cas où cette application est aussi accédée par des utilisateurs dont on ne maitrise pas l&amp;rsquo;environnement de A à Z (accès, poste, navigateur) on rencontre cette fameuse popup dont on se passerait bien&amp;hellip;&lt;/p&gt;&#xA;&lt;h2 id=&#34;contexte&#34;&gt;Contexte&lt;a class=&#34;pil&#34; href=&#34;#contexte&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Une application web est configurée pour authentifier l&amp;rsquo;utilisateur via le protocole Kerberos, en cas d&amp;rsquo;échec l&amp;rsquo;utilisateur doit être redirigé vers la page d&amp;rsquo;authentification par formulaire. L&amp;rsquo;enchaînement de ces étapes définit la chaîne d&amp;rsquo;authentification. Il s&amp;rsquo;agit de la chaîne d&amp;rsquo;authentification normale et attendue dans un environnement maitrisé (poste utilisateur, navigateur, réseau, domaine active directory)&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

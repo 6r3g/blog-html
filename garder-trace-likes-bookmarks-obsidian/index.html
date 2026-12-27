@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="author" content="6r3g">
+<meta name="description" content="Clean and simple blog">
+<meta name="keywords" content="obsidian, ifttt, twitter, pocket, automator">
+<title>Garder une trace de mes likes et bookmarks dans Obsidian | BLOG.6R3G.FR</title>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.min.90a2fbb3a1e868c2a3b4f7c3209b7f66575418c52679083333b12a1d0c164bc9.css" integrity="sha256-kKL7s6HoaMKjtPfDIJt/ZldUGMUmeQgzM7EqHQwWS8k=">
+
+<style type="text/css" media="screen">
+  @media (prefers-color-scheme: dark) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #333333; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #a8a8a8; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #ffffff; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #a8a8a8; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #8fd19e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #f2b46d; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #c9aefc; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #e8c886; }
+/* Diff */ .chroma .gd { color: #ff8f86; } .chroma .gi { color: #8fd19e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #a8a8a8; user-select: none; }
+
+  }
+  @media (prefers-color-scheme: light) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #e3e3e3; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #595959; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #000000; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #595959; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #0b5a1e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #8a3a00; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #5b2a86; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #6b4a00; }
+/* Diff */ .chroma .gd { color: #a30000; } .chroma .gi { color: #0b5a1e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #595959; user-select: none; }
+ 
+  }
+</style>
+<style>
+   
+  :root { --label-figure: "Figure"; --label-colon: " :"; }
+</style>
+<link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
+</head>
+<body>
+<header>
+<div>
+	<a class="title" href="/">BLOG.6R3G.FR</a>
+  </div>
+  <div>
+  
+  
+  <nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger" aria-label="Menu">☰</label>
+  <ul class="nav-links"><li><a class="menu" href="/">BLOG</a></li><li><a class="menu" href="https://notes.6r3g.fr/">NOTES</a></li></ul>
+</nav>
+
+</div>
+</header>
+<main><article>
+    <section class="rfc-front">
+	<div class="rfc-header">
+		<div>
+			<div>Statut : PUBLIÉ</div>
+			<div>Aussi en : Null</div>
+			<div>Catégorie : Null</div>
+		</div>
+		<div class="right">
+			<div>6r3g</div>
+			<div>décembre 2021</div>
+			<div>Série : Null</div>
+		</div>
+	</div>
+
+	<h1 class="rfc-title">Garder une trace de mes likes et bookmarks dans Obsidian</h1>
+<ul class="tags post-tags">
+  <li><a href="/tags/obsidian/">#obsidian</a></li>
+  <li><a href="/tags/ifttt/">#ifttt</a></li>
+  <li><a href="/tags/twitter/">#twitter</a></li>
+  <li><a href="/tags/pocket/">#pocket</a></li>
+  <li><a href="/tags/automator/">#automator</a></li>
+</ul>
+	<h2 class="nocount" id="status">Statut de ce document</h2>
+	<p>Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme.
+	</p>
+	<h2 class="nocount" id="copyright">Droits d’auteur</h2>
+	<p>6r3g © 2026</p>
+	<h2 class="nocount" id="toc">Table des matières</h2>
+<nav class="toc" aria-label="Table des matières">
+<a class="l2" href="#ma-r%c3%a9flexion"><span class="t">1.  Ma réflexion</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#mon-environnement-technique"><span class="t">2.  Mon environnement technique</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#mon-objectif"><span class="t">3.  Mon objectif</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#recherche-de-solution"><span class="t">4.  Recherche de solution</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#script"><span class="t">4.1.  Script</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#automator"><span class="t">4.2.  Automator</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#applets-ifttt"><span class="t">4.3.  Applets IFTTT</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l3" href="#applet-twitter"><span class="t">4.4.  Applet Twitter</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l4" href="#filename"><span class="t">4.4.1.  Filename</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l6" href="#content"><span class="t">4.4.1.0.1.  Content</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l4" href="#result"><span class="t">4.4.2.  Result</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+</nav>
+</section>
+
+<section class="content">
+	<h2 id="ma-réflexion">Ma réflexion<a class="pil" href="#ma-r%c3%a9flexion" aria-label="Lien vers cette section">§</a></h2><p>Si comme moi vous utilisez beaucoup Twitter comme outil de veille, mais que vous perdez un temps fou à retourner dans votre profil, à scroller encore et encore pour retrouver une info que vous aviez liké&hellip; vous ne savez plus quand.</p>
+<p>Que vous regardez/lisez certaines vidéos/articles en vitesse en vous disant : &ldquo;dommage &hellip;ça à l&rsquo;air intérressant mais j&rsquo;ai pas le temps, j&rsquo;y reviendrai plus tard =&gt; je like ou je bookmark et je passe à autre chose&hellip;&rdquo; mais qu&rsquo;inévitablement ce like/bookmark tombe dans les lymbes de votre historique sans fond.</p>
+<p>L&rsquo;idéal serait de trouver un outil qui permette de centraliser ces informations pour pouvoir y accéder à posteriori, de pouvoir rechercher dedans, mettre ces informations en relations, etc&hellip;</p>
+<p>J&rsquo;ai découvert Obsidian il y a peu, regardé quelques vidéos, lu quelques articles intérressants sur son utilisation, ses possibiltés et je suis arrivé naturellement sur le sujet de la prise de notes qui m&rsquo;a conduit à la méthode ZettelKasten et d&rsquo;autres concepts comme l&rsquo;&ldquo;atomic thinking&rdquo;, etc&hellip;</p>
+<p>Plus précisément dans la méthode ZK, les différents types de notes que l&rsquo;on peut réaliser : daily, fleeting, permanent, resources, project&hellip;</p>
+<p>Bref&hellip;j&rsquo;ai pris le parti de me dire que ces informations glanées via différents médias sont considérées comme des ressources.
+Je pense avoir trouver la bonne manière d&rsquo;en garder trace, des les enrichir à tête reposée, de les taguées, les liées à d&rsquo;autres informations etc&hellip;</p>
+<h2 id="mon-environnement-technique">Mon environnement technique<a class="pil" href="#mon-environnement-technique" aria-label="Lien vers cette section">§</a></h2><p>J&rsquo;utilise différents terminaux et OS au fil de ma journée, iPhone, Macbook, Linux, Windows. je me suis donc tout naturellement tourné vers Dropbox pour stocker mon vault Obsidian, ce qui me permet d&rsquo;y accéder sur mes trois terminaux de type laptop ou tour. Je n&rsquo;utilise pas Obsidian sur smartphone.</p>
+<p>En ce qui concerne l&rsquo;acquisition des informations. Je like les tweets principalement depuis le smartphone, like des vidéos sur youtube principalement sur navigateur (Firefox) et bookmark indépendamment sur smartphone/laptop/tour.</p>
+<h2 id="mon-objectif">Mon objectif<a class="pil" href="#mon-objectif" aria-label="Lien vers cette section">§</a></h2><p>Donc je veux pouvoir récupérer le plus simplement possible toutes ces informations, formatées correctement et un minimum tagué/indéxé directement dans mon vault Obsidian.</p>
+<h2 id="recherche-de-solution">Recherche de solution<a class="pil" href="#recherche-de-solution" aria-label="Lien vers cette section">§</a></h2><p>J&rsquo;ai commencé par tester Zapier pour mes tweets, mais la version gratuite était trop contraignante en terme de volume de &ldquo;Zap&rdquo; mensuel (max. 50)</p>
+<p>J&rsquo;ai découvert et me suis tourné vers <a href="https://ifttt.com/" target="_blank" rel="noopener">IFTTT</a> en version gratuite, pas de limites en terme de volume juste une limite en terme d&rsquo;applications raccordées (max. 5).
+Des tonnes d&rsquo;intégrations différentes, mais exactement ce que je cherchais :</p>
+<p>-&gt;&ldquo;créer un fichier .txt dans Dropbox avec le contenu de mon Like ou Bookmark&rdquo;</p>
+<h3 id="script">Script<a class="pil" href="#script" aria-label="Lien vers cette section">§</a></h3><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="c1">#!/bin/zsh</span>
+</span></span><span class="line"><span class="cl"><span class="nf">autoload</span> zmv
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">IFTTT_Likes</span>=~/Dropbox/IFTTT/Likes
+</span></span><span class="line"><span class="cl"><span class="nv">IFTTT_Likes_Bak</span>=~/Dropbox/IFTTT/LikesBackup
+</span></span><span class="line"><span class="cl"><span class="nv">Obsidian_Inbox</span>=~/Dropbox/Applications/Obsidian/HackThePlanet/_INBOX/ 
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Sanitize and markdown</span>
+</span></span><span class="line"><span class="cl"><span class="nf">zmv</span> <span class="nv">$IFTTT_Likes</span>/<span class="s1">&#39;*.txt&#39;</span> <span class="s1">&#39;${f// /}&#39;</span> <span class="o">&amp;&amp;</span>
+</span></span><span class="line"><span class="cl"><span class="nf">zmv</span> <span class="nv">$IFTTT_Likes</span>/<span class="s1">&#39;*.txt&#39;</span> <span class="s1">&#39;${f//,/}&#39;</span> <span class="o">&amp;&amp;</span>
+</span></span><span class="line"><span class="cl"><span class="nf">zmv</span> <span class="nv">$IFTTT_Likes</span>/<span class="s1">&#39;*.txt&#39;</span> <span class="s1">&#39;${f//:/}&#39;</span> <span class="o">&amp;&amp;</span>
+</span></span><span class="line"><span class="cl"><span class="nf">zmv</span> <span class="nv">$IFTTT_Likes</span>/<span class="s1">&#39;(*).txt&#39;</span> <span class="nv">$IFTTT_Likes</span>/<span class="s1">&#39;$1.md&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># Push to Vault and backup</span>
+</span></span><span class="line"><span class="cl"><span class="nf">cp</span> <span class="nv">$IFTTT_Likes</span>/*.md <span class="nv">$Obsidian_Inbox</span>/ <span class="o">&amp;&amp;</span> 
+</span></span><span class="line"><span class="cl"><span class="nf">zmv</span> <span class="nv">$IFTTT_Likes</span>/<span class="s1">&#39;(*).md&#39;</span> <span class="nv">$IFTTT_Likes</span>/<span class="s1">&#39;$1.bak&#39;</span> <span class="o">&amp;&amp;</span>
+</span></span><span class="line"><span class="cl"><span class="nf">mv</span> <span class="nv">$IFTTT_Likes</span>/*.bak <span class="nv">$IFTTT_Likes_Bak</span>/
+</span></span></code></pre></div><h3 id="automator">Automator<a class="pil" href="#automator" aria-label="Lien vers cette section">§</a></h3><p>Donc un process de type &ldquo;Action de dossier&rdquo; : à chaque nouveau fichier dans mon dossier <code>~/Dropbox/IFTTT/Likes</code> lance le script <code>IFTTT_to_Obsidian.zsh</code></p>
+<figure class="photo" id="fig-0">
+<a class="zoom-in" href="#zoom-0" aria-label="Agrandir l’image"><img src="/img/garder-trace-likes-bookmarks-obsidian.fr-1_hu_590843ed701af687.webp" alt="" width="484" height="552" loading="lazy" decoding="async"></a>
+</figure>
+<div class="zoom photo" id="zoom-0" role="dialog" aria-label="">
+<a class="zoom-close" href="#fig-0"><span>[fermer]</span></a>
+<img src="/img/garder-trace-likes-bookmarks-obsidian.fr-1.png" alt="" loading="lazy" decoding="async">
+<a class="zoom-orig" href="/img/garder-trace-likes-bookmarks-obsidian.fr-1.png">Ouvrir le fichier original</a>
+</div><h3 id="applets-ifttt">Applets IFTTT<a class="pil" href="#applets-ifttt" aria-label="Lien vers cette section">§</a></h3><figure class="photo" id="fig-1">
+<a class="zoom-in" href="#zoom-1" aria-label="Agrandir l’image"><img src="/img/garder-trace-likes-bookmarks-obsidian.fr-2_hu_3a4634cdec0b4332.webp" alt="" width="997" height="615" loading="lazy" decoding="async"></a>
+</figure>
+<div class="zoom photo" id="zoom-1" role="dialog" aria-label="">
+<a class="zoom-close" href="#fig-1"><span>[fermer]</span></a>
+<img src="/img/garder-trace-likes-bookmarks-obsidian.fr-2.png" alt="" loading="lazy" decoding="async">
+<a class="zoom-orig" href="/img/garder-trace-likes-bookmarks-obsidian.fr-2.png">Ouvrir le fichier original</a>
+</div><h3 id="applet-twitter">Applet Twitter<a class="pil" href="#applet-twitter" aria-label="Lien vers cette section">§</a></h3><figure class="photo" id="fig-2">
+<a class="zoom-in" href="#zoom-2" aria-label="Agrandir l’image"><img src="/img/garder-trace-likes-bookmarks-obsidian.fr-3_hu_209f0b02b80a19f6.webp" alt="" width="688" height="362" loading="lazy" decoding="async"></a>
+</figure>
+<div class="zoom photo" id="zoom-2" role="dialog" aria-label="">
+<a class="zoom-close" href="#fig-2"><span>[fermer]</span></a>
+<img src="/img/garder-trace-likes-bookmarks-obsidian.fr-3.png" alt="" loading="lazy" decoding="async">
+<a class="zoom-orig" href="/img/garder-trace-likes-bookmarks-obsidian.fr-3.png">Ouvrir le fichier original</a>
+</div><h4 id="filename">Filename<a class="pil" href="#filename" aria-label="Lien vers cette section">§</a></h4><p><code>Tweet_{{CreatedAt}}</code></p>
+<h6 id="content">Content<a class="pil" href="#content" aria-label="Lien vers cette section">§</a></h6><pre tabindex="0"><code>Tags: #tweet
+Author: #tweetor/{{UserName}} https://twitter.com/{{UserName}}
+Date: {{CreatedAt}}
+Url: {{LinkToTweet}}
+Links: 
+
+---
+````ad-note
+title: Tweet
+icon: twitter
+collapse: open
+{{Text}}
+```ad-note
+title: Original
+icon: twitter
+collapse: close 
+&lt;iframe border=0 frameborder=0 src=&#34;https://twitframe.com/show?url= {{LinkToTweet}}&#34; width=&#34;400&#34; height=&#34;550&#34;&gt;&lt;/iframe&gt;
+````
+---
+#### Notes
+
+- 
+- 
+- </code></pre><figure class="photo" id="fig-3">
+<a class="zoom-in" href="#zoom-3" aria-label="Agrandir l’image"><img src="/img/garder-trace-likes-bookmarks-obsidian.fr-4_hu_3dadfdf60240f250.webp" alt="" width="923" height="903" loading="lazy" decoding="async"></a>
+</figure>
+<div class="zoom photo" id="zoom-3" role="dialog" aria-label="">
+<a class="zoom-close" href="#fig-3"><span>[fermer]</span></a>
+<img src="/img/garder-trace-likes-bookmarks-obsidian.fr-4.png" alt="" loading="lazy" decoding="async">
+<a class="zoom-orig" href="/img/garder-trace-likes-bookmarks-obsidian.fr-4.png">Ouvrir le fichier original</a>
+</div><h4 id="result">Result<a class="pil" href="#result" aria-label="Lien vers cette section">§</a></h4><figure class="photo" id="fig-4">
+<a class="zoom-in" href="#zoom-4" aria-label="Agrandir l’image"><img src="/img/garder-trace-likes-bookmarks-obsidian.fr-5.gif" alt="garder-trace-likes-bookmarks-obsidian.fr-5" loading="lazy" decoding="async"></a>
+</figure>
+<div class="zoom photo" id="zoom-4" role="dialog" aria-label="garder-trace-likes-bookmarks-obsidian.fr-5">
+<a class="zoom-close" href="#fig-4"><span>[fermer]</span></a>
+<img src="/img/garder-trace-likes-bookmarks-obsidian.fr-5.gif" alt="garder-trace-likes-bookmarks-obsidian.fr-5" loading="lazy" decoding="async">
+<a class="zoom-orig" href="/img/garder-trace-likes-bookmarks-obsidian.fr-5.gif">Ouvrir le fichier original</a>
+</div></section>
+
+
+  </article>
+</main>
+<footer>
+  <div>
+    <div>
+      <br><span class="theme-info">
+        Propulsé par <a href="https://gohugo.io/">Hugo</a> avec <a href="https://github.com/6r3g/hugo-theme-rfcish">RFCish</a>
+      </span><span class="copyright">6r3g © 2026 </span></div>
+  </div>
+</footer>
+</body>
+</html>

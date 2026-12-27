@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Whois on BLOG.6R3G.FR</title>
+		<link>/tags/whois/</link>
+		<description>Recent content in Whois on BLOG.6R3G.FR</description>
+		<generator>Hugo</generator>
+		<language>fr-FR</language>
+		
+		
+		
+			<copyright>6r3g &amp;copy; 2026 </copyright>
+		
+		
+			<lastBuildDate>Tue, 18 Feb 2025 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/tags/whois/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>À la recherche du domaine disponible</title>
+				<link>/a-la-recherche-du-domaine-disponible/</link>
+				<pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>/a-la-recherche-du-domaine-disponible/</guid>
+				<description>&lt;h1 id=&#34;à-la-recherche-du-domaine-disponible-&#34;&gt;À la recherche du domaine disponible !&lt;a class=&#34;pil&#34; href=&#34;#%c3%a0-la-recherche-du-domaine-disponible-&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h1&gt;&lt;p&gt;Je cherchais un domaine court en .fr pour mes labs ou autre, je vais sur &lt;a href=&#34;https://expireddomains.net&#34; target=&#34;_blank&#34; rel=&#34;noopener&#34;&gt;expireddomains.net&lt;/a&gt; pour voir ceux qui ont été supprimés récemment ou moins récemment, au moins pour avoir des idées, mais je n&amp;rsquo;ai pas tout finalement car ceux qui n&amp;rsquo;ont pas été déposés n&amp;rsquo;apparaissent évidement pas&amp;hellip; je me suis dit que j&amp;rsquo;allais vérifier par moi même.&lt;/p&gt;&#xA;&lt;h2 id=&#34;vérifier-la-disponibilité-dun-seul-domaine&#34;&gt;Vérifier la disponibilité d&amp;rsquo;un seul domaine&lt;a class=&#34;pil&#34; href=&#34;#v%c3%a9rifier-la-disponibilit%c3%a9-dun-seul-domaine&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h2&gt;&lt;h3 id=&#34;avec-la-commande-whois-lent-mais-sûr&#34;&gt;Avec la commande &amp;lsquo;whois&amp;rsquo; (lent mais sûr)&lt;a class=&#34;pil&#34; href=&#34;#avec-la-commande-whois-lent-mais-s%c3%bbr&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Il suffit de passer le domaine en argument de la commande &lt;code&gt;whois&lt;/code&gt;, et selon la réponse on est fixé sur la disponibilité du nom.  Dans le cas où le nom est déjà pris, la réponse se fait un peu attendre après quelques requêtes (rate limit oblige&amp;hellip;) et les informations relatives au domaine s&amp;rsquo;affiche,&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

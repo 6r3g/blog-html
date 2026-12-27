@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="author" content="6r3g">
+<meta name="description" content="Clean and simple blog">
+<meta name="keywords" content="ad, kerberos, ntlm, popup, chrome, edge, firefox">
+<title>Un &#34;popup&#34; dans la chaussure | BLOG.6R3G.FR</title>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.min.90a2fbb3a1e868c2a3b4f7c3209b7f66575418c52679083333b12a1d0c164bc9.css" integrity="sha256-kKL7s6HoaMKjtPfDIJt/ZldUGMUmeQgzM7EqHQwWS8k=">
+
+<style type="text/css" media="screen">
+  @media (prefers-color-scheme: dark) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #333333; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #a8a8a8; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #ffffff; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #a8a8a8; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #8fd19e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #f2b46d; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #c9aefc; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #e8c886; }
+/* Diff */ .chroma .gd { color: #ff8f86; } .chroma .gi { color: #8fd19e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #a8a8a8; user-select: none; }
+
+  }
+  @media (prefers-color-scheme: light) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #e3e3e3; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #595959; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #000000; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #595959; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #0b5a1e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #8a3a00; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #5b2a86; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #6b4a00; }
+/* Diff */ .chroma .gd { color: #a30000; } .chroma .gi { color: #0b5a1e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #595959; user-select: none; }
+ 
+  }
+</style>
+<style>
+   
+  :root { --label-figure: "Figure"; --label-colon: " :"; }
+</style>
+<link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
+</head>
+<body>
+<header>
+<div>
+	<a class="title" href="/">BLOG.6R3G.FR</a>
+  </div>
+  <div>
+  
+  
+  <nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger" aria-label="Menu">☰</label>
+  <ul class="nav-links"><li><a class="menu" href="/">BLOG</a></li><li><a class="menu" href="https://notes.6r3g.fr/">NOTES</a></li></ul>
+</nav>
+
+</div>
+</header>
+<main><article>
+    <section class="rfc-front">
+	<div class="rfc-header">
+		<div>
+			<div>Statut : PUBLIÉ</div>
+			<div>Aussi en : Null</div>
+			<div>Catégorie : Null</div>
+		</div>
+		<div class="right">
+			<div>6r3g</div>
+			<div>juillet 2024</div>
+			<div>Série : Null</div>
+		</div>
+	</div>
+
+	<h1 class="rfc-title">Un &#34;popup&#34; dans la chaussure</h1>
+<ul class="tags post-tags">
+  <li><a href="/tags/ad/">#ad</a></li>
+  <li><a href="/tags/kerberos/">#kerberos</a></li>
+  <li><a href="/tags/ntlm/">#ntlm</a></li>
+  <li><a href="/tags/popup/">#popup</a></li>
+  <li><a href="/tags/chrome/">#chrome</a></li>
+  <li><a href="/tags/edge/">#edge</a></li>
+  <li><a href="/tags/firefox/">#firefox</a></li>
+</ul>
+	<h2 class="nocount" id="status">Statut de ce document</h2>
+	<p>Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme.
+	</p>
+	<h2 class="nocount" id="copyright">Droits d’auteur</h2>
+	<p>6r3g © 2026</p>
+	<h2 class="nocount" id="toc">Table des matières</h2>
+<nav class="toc" aria-label="Table des matières">
+<a class="l2" href="#contexte"><span class="t">1.  Contexte</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#explications"><span class="t">2.  Explications</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#conclusion"><span class="t">3.  Conclusion</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#ressources"><span class="t">4.  Ressources</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+</nav>
+</section>
+
+<section class="content">
+	<h1 id="un-popup-dans-la-chaussure">Un &ldquo;popup&rdquo; dans la chaussure<a class="pil" href="#un-popup-dans-la-chaussure" aria-label="Lien vers cette section">§</a></h1><p>Un souci souvent rencontré dans la mise en place d&rsquo;une authentification Kerberos sur une application web. Dans le cas où cette application est aussi accédée par des utilisateurs dont on ne maitrise pas l&rsquo;environnement de A à Z (accès, poste, navigateur) on rencontre cette fameuse popup dont on se passerait bien&hellip;</p>
+<h2 id="contexte">Contexte<a class="pil" href="#contexte" aria-label="Lien vers cette section">§</a></h2><p>Une application web est configurée pour authentifier l&rsquo;utilisateur via le protocole Kerberos, en cas d&rsquo;échec l&rsquo;utilisateur doit être redirigé vers la page d&rsquo;authentification par formulaire. L&rsquo;enchaînement de ces étapes définit la chaîne d&rsquo;authentification. Il s&rsquo;agit de la chaîne d&rsquo;authentification normale et attendue dans un environnement maitrisé (poste utilisateur, navigateur, réseau, domaine active directory)</p>
+<p>Mais entre ces deux étapes attendues, sur les navigateurs dont le moteur est Chromium donc tout sauf Firefox et Safari finalement, l&rsquo;utilisateur se voit présenter une fenêtre de type popup d&rsquo;authentification (intempestive et inutile) car :</p>
+<ul>
+<li>Si il saisit ses informations d&rsquo;authentification (nom d&rsquo;utilisateur et mot de passe) et qu&rsquo;il valide, il n&rsquo;est pas authentifié mais passe bien à la page d&rsquo;authentification par formulaire,</li>
+<li>Si il ne saisit pas ses informations d&rsquo;authentification et annule, il n&rsquo;est pas authentifié mais passe bien à la page d&rsquo;authentification par formulaire.</li>
+</ul>
+<h2 id="explications">Explications<a class="pil" href="#explications" aria-label="Lien vers cette section">§</a></h2><p>Un serveur HTTP n&rsquo;envoie pas de réponse HTTP demandant spécifiquement une authentification Kerberos dès le début.</p>
+<p>Il commence par répondre que l&rsquo;accès n&rsquo;est pas autorisé, au travers une réponse de type <code>401 - unauthorized</code> (non autorisée) avec un en-tête <code>WWW-Authenticate:</code>, en-tête qui détermine les types de mécanismes d&rsquo;authentification pris en charge par le serveur Web comme <code>basic</code>, <code>bearer</code>, <code>digest</code>, <code>negotiate</code>, etc.</p>
+<p>Dans le cas de Kerberos, la valeur de l&rsquo;en-tête est positionnée à <code>negotiate</code> , mais cette valeur comme son nom l&rsquo;indique (négocier) supporte à la fois l&rsquo;authentification Kerberos et l&rsquo;authentification NTLM. Il s&rsquo;agit de négocier le protocole, en proposant Kerberos dans un premier temps car plus sécurisé et NTLM dans un second temps, si Kerberos échoue.</p>
+<p>Il est possible de forcer le NTLM avec l&rsquo;en-tête <code>WWW-Authenticate: NTLM</code> mais pour du Kerberos la seule option est la négociation au travers de l&rsquo;en-tête <code>WWW-Authenticate: negotiate</code>. Il n&rsquo;existe donc malheureusement pas d&rsquo;option du type <code>WWW-Authenticate: Kerberos</code> qui n&rsquo;autoriserait que le protocole Kerberos…</p>
+<p>C&rsquo;est une norme qui est défini dans la <a href="https://datatracker.ietf.org/doc/html/rfc4559#section-5" target="_blank" rel="noopener">RFC 4559</a>, ce n&rsquo;est en aucun cas lié à la configuration de l&rsquo;application web.</p>
+<p>Donc si le navigateur peut effectuer l&rsquo;authentification Kerberos, c&rsquo;est à dire que :</p>
+<ul>
+<li>le poste est bien dans le domaine,</li>
+<li>que l&rsquo;utilisateur à ouvert une session,</li>
+<li>que le navigateur autorise la prise en charge de la valeur <code>WWW-Authenticate: negotiate</code> pour l&rsquo;url de l&rsquo;application web (via une GPO ),</li>
+</ul>
+<p>alors il obtient un ticket de service Kerberos pour l&rsquo;application web et l&rsquo;envoie dans un en-tête HTTP <code>Authorization:</code> au serveur Web pour être authentifié.</p>
+<p>En revanche, si le navigateur ne peut pas effectuer l&rsquo;authentification Kerberos car ne respecte pas les conditions énoncées plus haut (désactivé par défaut ou non configuré pour le faire, ne peut pas contacter le centre de distribution de clés Kerberos (KDC qui est sur l&rsquo;AD), etc.) alors conformément au mécanisme <code>negotiate</code>, le navigateur s&rsquo;adapte et bascule sur l&rsquo;utilisation de NTLM (&ldquo;Fallback NTLM&rdquo;).</p>
+<p>À ce stade, le navigateur affiche la popup d&rsquo;authentification NTLM et n&rsquo;avance pas automatiquement selon la chaîne d&rsquo;authentification normale.<label for="sidenote-1" class="margin-toggle sidenote-number">(1)</label>
+<input type="checkbox" id="sidenote-1" class="margin-toggle"/>
+<span class="sidenote">
+<span class="sidenote-number">(1) </span>Pour faire du NTLM, le navigateur demande un nom d&rsquo;utilisateur et un mot de passe.
+Il s&rsquo;agit de la popup qui apparaît et qu&rsquo;on peut confondre avec une popup utilisée pour l&rsquo;authentification HTTP Basic.
+Mais non, ces informations seraient légitimement utilisés dans le contexte du protocole NTLM car c&rsquo;est le hash MD4 dérivé du mot de passe de l&rsquo;utilisateur qui permet de chiffrer le challenge NTLM, bref …
+</span></p>
+<p>Si l&rsquo;utilisateur saisit ses informations d&rsquo;authentification et clique sur le bouton Valider, l&rsquo;authentification échouera quand même puisque l&rsquo;application attend uniquement du Kerberos pas du NTLM. Donc échec d&rsquo;authentification, la chaîne d&rsquo;authentification reprend son cours et redirige l&rsquo;utilisateur sur la page d&rsquo;authentification par formulaire.</p>
+<p>Si l&rsquo;utilisateur appuie sur le bouton Annuler sans rien saisir, le navigateur envoie une autre demande sans informations d&rsquo;authentification. Donc échec d&rsquo;authentification, la chaîne d&rsquo;authentification reprend son cours et redirige l&rsquo;utilisateur sur la page d&rsquo;authentification par formulaire.</p>
+<h2 id="conclusion">Conclusion<a class="pil" href="#conclusion" aria-label="Lien vers cette section">§</a></h2><p>Même si des contournements ont été imaginés au travers de mécanismes de redirection initiés par des directives &ldquo;meta redirect&rdquo; dans le corps des pages HTML ou bien par l&rsquo;intermédiaire de redirection javascript qui recharge immédiatement la page, l&rsquo;objectif final étant d&rsquo;essayer d&rsquo;empêcher l&rsquo;affichage de la popup :</p>
+<p>Car si Kerberos fonctionne, le rechargement contiendra les informations d&rsquo;authentification Kerberos et si Kerberos ne fonctionne pas, le rechargement ne contiendra pas les informations d&rsquo;identification Kerberos mais contiendra quand même le cookie d&rsquo;état et le navigateur sera redirigé vers la page d&rsquo;authentification par formulaire. Mais ces redirections sont plus ou moins bien supportées selon les versions des navigateurs et d&rsquo;OS… et ça ne marche donc pas de manière pérenne.</p>
+<p>Rien n&rsquo;y fait et c&rsquo;est définitivement bien au navigateur de corriger ce problème d&rsquo;expérience utilisateur, le protocole fonctionnant comme prévu.</p>
+<p>Firefox a réglé le problème il y a quelques années mais Chromium a en 2019 classé ça en &ldquo;Wontfix&rdquo; (ne réparera pas) &hellip;</p>
+<h2 id="ressources">Ressources<a class="pil" href="#ressources" aria-label="Lien vers cette section">§</a></h2><ul>
+<li><a href="https://www.iana.org/assignments/http-authschemes/http-authschemes.xhtml" target="_blank" rel="noopener">Hypertext Transfer Protocol (HTTP) Authentication Scheme Registry (iana.org)</a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/WWW-Authenticate" target="_blank" rel="noopener">WWW-Authenticate - HTTP | MDN (mozilla.org)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/framework/wcf/feature-details/understanding-http-authentication#http-authentication-schemes" target="_blank" rel="noopener">Understanding HTTP Authentication - WCF | Microsoft Learn</a></li>
+<li><a href="https://knowledge.broadcom.com/external/article/202739/kerberos-fallback-to-form-chain-authenti.html" target="_blank" rel="noopener">Kerberos fallback to form chain authentication gets basic pop up for external users</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/rfc4559" target="_blank" rel="noopener">RFC 4559 - SPNEGO-based Kerberos and NTLM HTTP Authentication in Microsoft Windows</a></li>
+<li><a href="https://issues.chromium.org/issues/41458475" target="_blank" rel="noopener">Chromium bug - Unclear Negotiate Operation (WWW-Authenticate: Negotiate) 41458475</a></li>
+</ul>
+</section>
+
+
+  </article>
+</main>
+<footer>
+  <div>
+    <div>
+      <br><span class="theme-info">
+        Propulsé par <a href="https://gohugo.io/">Hugo</a> avec <a href="https://github.com/6r3g/hugo-theme-rfcish">RFCish</a>
+      </span><span class="copyright">6r3g © 2026 </span></div>
+  </div>
+</footer>
+</body>
+</html>

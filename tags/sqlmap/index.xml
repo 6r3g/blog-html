@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Sqlmap on BLOG.6R3G.FR</title>
+		<link>/tags/sqlmap/</link>
+		<description>Recent content in Sqlmap on BLOG.6R3G.FR</description>
+		<generator>Hugo</generator>
+		<language>fr-FR</language>
+		
+		
+		
+			<copyright>6r3g &amp;copy; 2026 </copyright>
+		
+		
+			<lastBuildDate>Thu, 15 Jun 2023 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/tags/sqlmap/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>HTB - Soccer</title>
+				<link>/htb-soccer/</link>
+				<pubDate>Thu, 15 Jun 2023 00:00:00 +0000</pubDate>
+				<guid>/htb-soccer/</guid>
+				<description>&lt;h1 id=&#34;abstract&#34;&gt;Abstract&lt;a class=&#34;pil&#34; href=&#34;#abstract&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h1&gt;&lt;p&gt;Une box easy bien sympathique à étages, il fallait dans un premier temps énumérer pour accéder à une interface d&amp;rsquo;administration utilisant des identifiants par défaut. Ensuite découvrir une autre appli web vulnérable à une sqli mais  via un websocket. Pour le flag root, une elevation de privilèges grâce &lt;code&gt;doas&lt;/code&gt; (l&amp;rsquo;alter ego de &lt;code&gt;sudo&lt;/code&gt; sur BSD) et le détournement d&amp;rsquo;une fonctionnalité de &lt;code&gt;dstat&lt;/code&gt;.&lt;/p&gt;&#xA;&lt;h2 id=&#34;reconnaissance&#34;&gt;Reconnaissance&lt;a class=&#34;pil&#34; href=&#34;#reconnaissance&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Comme d&amp;rsquo;habitude, on commence par scanner l&amp;rsquo;ip fournie et inspecter les services exposés.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

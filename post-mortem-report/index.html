@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, minimum-scale=1.0" />
+<meta name="author" content="6r3g">
+<meta name="description" content="Clean and simple blog">
+<meta name="keywords" content="postmortem, forensic">
+<title>Autopsie d&#39;une autopsie | BLOG.6R3G.FR</title>
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.min.90a2fbb3a1e868c2a3b4f7c3209b7f66575418c52679083333b12a1d0c164bc9.css" integrity="sha256-kKL7s6HoaMKjtPfDIJt/ZldUGMUmeQgzM7EqHQwWS8k=">
+
+<style type="text/css" media="screen">
+  @media (prefers-color-scheme: dark) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #333333; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #a8a8a8; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #ffffff; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #a8a8a8; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #8fd19e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #f2b46d; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #c9aefc; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #e8c886; }
+/* Diff */ .chroma .gd { color: #ff8f86; } .chroma .gi { color: #8fd19e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #a8a8a8; user-select: none; }
+
+  }
+  @media (prefers-color-scheme: light) { 
+    /* Sober, high-contrast syntax colours for RFCish.
+   Text stays black (or light grey in dark mode); keywords are bold,
+   comments italic. A few muted colours separate strings, numbers and names.
+   Every colour keeps a contrast ratio of at least 4.5:1 on the page background. */
+/* PreWrapper */ .chroma { color: var(--fg); background-color: transparent; }
+/* Error: the lexer is often wrong on config files, do not highlight */ .chroma .err { color: inherit; background: none; }
+/* LineHighlight */ .chroma .hl { background-color: #e3e3e3; }
+/* LineNumbers */ .chroma .lnt, .chroma .ln { white-space: pre; user-select: none; margin-right: 0.4em; padding: 0 0.4em; color: #595959; }
+/* LineTable */ .chroma .lntable, .chroma .lntd { border-spacing: 0; padding: 0; margin: 0; border: 0; vertical-align: top; }
+/* Line links */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* Keywords */ .chroma .k, .chroma .kc, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt { color: #000000; font-weight: 700; }
+/* Comments */ .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1, .chroma .cs, .chroma .cp, .chroma .cpf { color: #595959; font-style: italic; }
+/* Strings */ .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2, .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss { color: #0b5a1e; }
+/* Numbers and literals */ .chroma .m, .chroma .mb, .chroma .mf, .chroma .mh, .chroma .mi, .chroma .il, .chroma .mo, .chroma .l, .chroma .ld { color: #8a3a00; }
+/* Functions, classes, builtins, tags */ .chroma .nf, .chroma .fm, .chroma .nc, .chroma .nb, .chroma .bp, .chroma .nt, .chroma .nd, .chroma .ne, .chroma .nn { color: #5b2a86; }
+/* Attributes, properties, variables */ .chroma .na, .chroma .py, .chroma .nv, .chroma .vc, .chroma .vg, .chroma .vi, .chroma .no { color: #6b4a00; }
+/* Diff */ .chroma .gd { color: #a30000; } .chroma .gi { color: #0b5a1e; }
+/* Generic */ .chroma .ge { font-style: italic; } .chroma .gs { font-weight: 700; } .chroma .gh, .chroma .gu { font-weight: 700; } .chroma .gp { color: #595959; user-select: none; }
+ 
+  }
+</style>
+<style>
+   
+  :root { --label-figure: "Figure"; --label-colon: " :"; }
+</style>
+<link rel="icon" href="/img/favicon.ico" type="image/x-icon" />
+</head>
+<body>
+<header>
+<div>
+	<a class="title" href="/">BLOG.6R3G.FR</a>
+  </div>
+  <div>
+  
+  
+  <nav>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle">
+  <label for="menu-toggle" class="hamburger" aria-label="Menu">☰</label>
+  <ul class="nav-links"><li><a class="menu" href="/">BLOG</a></li><li><a class="menu" href="https://notes.6r3g.fr/">NOTES</a></li></ul>
+</nav>
+
+</div>
+</header>
+<main><article>
+    <section class="rfc-front">
+	<div class="rfc-header">
+		<div>
+			<div>Statut : PUBLIÉ</div>
+			<div>Aussi en : Null</div>
+			<div>Catégorie : Null</div>
+		</div>
+		<div class="right">
+			<div>6r3g</div>
+			<div>septembre 2024</div>
+			<div>Série : Null</div>
+		</div>
+	</div>
+
+	<h1 class="rfc-title">Autopsie d&#39;une autopsie</h1>
+<ul class="tags post-tags">
+  <li><a href="/tags/postmortem/">#postmortem</a></li>
+  <li><a href="/tags/forensic/">#forensic</a></li>
+</ul>
+	<h2 class="nocount" id="status">Statut de ce document</h2>
+	<p>Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme.
+	</p>
+	<h2 class="nocount" id="copyright">Droits d’auteur</h2>
+	<p>6r3g © 2026</p>
+	<h2 class="nocount" id="toc">Table des matières</h2>
+<nav class="toc" aria-label="Table des matières">
+<a class="l2" href="#la-forme"><span class="t">1.  La forme</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#le-fond"><span class="t">2.  Le fond</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#le-bon-ton"><span class="t">3.  Le bon ton</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+<a class="l2" href="#ressources"><span class="t">4.  Ressources</span><span class="lead" aria-hidden="true"></span><span class="s" aria-hidden="true">§</span></a>
+</nav>
+</section>
+
+<section class="content">
+	<h1 id="autopsie-dune-autopsie">Autopsie d&rsquo;une autopsie<a class="pil" href="#autopsie-dune-autopsie" aria-label="Lien vers cette section">§</a></h1><p>Je me suis récemment intéressé aux rapports d&rsquo;incident, d&rsquo;autopsie ou plus communément en anglais &ldquo;postmortem report&rdquo;. Je cherchais une méthodologie, un &ldquo;framework&rdquo; ou des modèles à ce sujet. Je n&rsquo;ai rien trouvé de tout cuit mais c&rsquo;est au bout du compte un peu plus clair tant sur la forme que sur le fond &hellip;</p>
+<h2 id="la-forme">La forme<a class="pil" href="#la-forme" aria-label="Lien vers cette section">§</a></h2><p>Le rapport doit contenir :</p>
+<ul>
+<li>une explication sommaire mais néanmoins circonstanciée de la panne</li>
+<li>une notion de temps (date / durée de l&rsquo;incident)</li>
+<li>une chronologie des événements</li>
+<li>les réponses aux questions ci-dessous</li>
+</ul>
+<h2 id="le-fond">Le fond<a class="pil" href="#le-fond" aria-label="Lien vers cette section">§</a></h2><p>Une autopsie vise à combler les lacunes de connaissance qui existent inévitablement après une panne :</p>
+<ul>
+<li>Qui était concerné / Qui aurait dû l&rsquo;être / Pourquoi ? (impacté par la panne)</li>
+<li>Qui était impliqué / Qui aurait dû l&rsquo;être ?  (impliqué dans la panne)</li>
+<li>Comment l&rsquo;incident s&rsquo;est-il produit exactement, selon les personnes impliquées ?
+<ul>
+<li>Comment la panne a t-elle était découverte ?</li>
+<li>Quelle est la cause de la panne ?</li>
+<li>Comment la panne a t-elle été résolue ?</li>
+</ul>
+</li>
+<li>Qu&rsquo;est-ce qui s&rsquo;est bien passé / qu&rsquo;avons-nous fait correctement ?</li>
+<li>La communication était elle bonne entre ces différentes parties ? (impacté - impliqué / impliqué - impliqué / impliqué - impacté)</li>
+<li>Qu&rsquo;est-ce qui aurait pu mieux se passer ?</li>
+<li>Qu&rsquo;avons-nous appris d&rsquo;autre ?</li>
+<li>Quelles mesures pouvons nous prendre à partir de cette autopsie pour éviter que l&rsquo;incident ne se reproduise à l&rsquo;avenir ?
+<ul>
+<li>Mesures préventives, détectives (superviser pour anticiper)</li>
+<li>Mesures curatives (régler le problème), limitatives (limiter l&rsquo;impact), coercitives (contraindre un fonctionnement)</li>
+</ul>
+</li>
+</ul>
+<h2 id="le-bon-ton">Le bon ton<a class="pil" href="#le-bon-ton" aria-label="Lien vers cette section">§</a></h2><p>Il peut être difficile de rédiger des rapports d’autopsie exempts de toute responsabilité, en effet le format du document identifie clairement les actions qui ont conduit à l’incident.</p>
+<p>L&rsquo;objectif étant de produire un rapport constructif, la forme ne doit pas stigmatiser ou reprocher quelque choses à quiconque. Une atmosphère de reproches risque de créer une culture d&rsquo;entreprise dans laquelle les incidents ou problèmes sont balayés sous le tapis ce qui entraîne in-fine des risques plus importants pour l&rsquo;organisation.</p>
+<p>En éliminant les reproches d’un rapport d’autopsie, les personnes ont la confiance nécessaire pour faire remonter sans craintes les dysfonctionnements.</p>
+<h2 id="ressources">Ressources<a class="pil" href="#ressources" aria-label="Lien vers cette section">§</a></h2><ul>
+<li><a href="https://github.com/dastergon/postmortem-templates" target="_blank" rel="noopener">dastergon/postmortem-templates: A collection of postmortem templates (github.com)</a></li>
+<li><a href="https://github.com/danluu/post-mortems" target="_blank" rel="noopener">danluu/post-mortems: A collection of postmortems. (github.com)</a></li>
+<li><a href="https://sysadvent.blogspot.com/2016/12/day-1-why-you-need-postmortem-process.html" target="_blank" rel="noopener">Why You Need a Postmortem Process</a></li>
+<li><a href="https://sre.google/sre-book/example-postmortem/" target="_blank" rel="noopener">https://sre.google/sre-book/example-postmortem/</a></li>
+</ul>
+</section>
+
+
+  </article>
+</main>
+<footer>
+  <div>
+    <div>
+      <br><span class="theme-info">
+        Propulsé par <a href="https://gohugo.io/">Hugo</a> avec <a href="https://github.com/6r3g/hugo-theme-rfcish">RFCish</a>
+      </span><span class="copyright">6r3g © 2026 </span></div>
+  </div>
+</footer>
+</body>
+</html>

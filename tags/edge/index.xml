@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Edge on BLOG.6R3G.FR</title>
+		<link>/tags/edge/</link>
+		<description>Recent content in Edge on BLOG.6R3G.FR</description>
+		<generator>Hugo</generator>
+		<language>fr-FR</language>
+		
+		
+		
+			<copyright>6r3g &amp;copy; 2026 </copyright>
+		
+		
+			<lastBuildDate>Fri, 05 Jul 2024 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/tags/edge/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Un &#34;popup&#34; dans la chaussure</title>
+				<link>/un-popup-dans-la-chaussure/</link>
+				<pubDate>Fri, 05 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/un-popup-dans-la-chaussure/</guid>
+				<description>&lt;h1 id=&#34;un-popup-dans-la-chaussure&#34;&gt;Un &amp;ldquo;popup&amp;rdquo; dans la chaussure&lt;a class=&#34;pil&#34; href=&#34;#un-popup-dans-la-chaussure&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h1&gt;&lt;p&gt;Un souci souvent rencontré dans la mise en place d&amp;rsquo;une authentification Kerberos sur une application web. Dans le cas où cette application est aussi accédée par des utilisateurs dont on ne maitrise pas l&amp;rsquo;environnement de A à Z (accès, poste, navigateur) on rencontre cette fameuse popup dont on se passerait bien&amp;hellip;&lt;/p&gt;&#xA;&lt;h2 id=&#34;contexte&#34;&gt;Contexte&lt;a class=&#34;pil&#34; href=&#34;#contexte&#34; aria-label=&#34;Lien vers cette section&#34;&gt;§&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;Une application web est configurée pour authentifier l&amp;rsquo;utilisateur via le protocole Kerberos, en cas d&amp;rsquo;échec l&amp;rsquo;utilisateur doit être redirigé vers la page d&amp;rsquo;authentification par formulaire. L&amp;rsquo;enchaînement de ces étapes définit la chaîne d&amp;rsquo;authentification. Il s&amp;rsquo;agit de la chaîne d&amp;rsquo;authentification normale et attendue dans un environnement maitrisé (poste utilisateur, navigateur, réseau, domaine active directory)&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

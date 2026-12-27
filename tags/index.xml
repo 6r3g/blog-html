@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Tags on BLOG.6R3G.FR</title>
+		<link>/tags/</link>
+		<description>Recent content in Tags on BLOG.6R3G.FR</description>
+		<generator>Hugo</generator>
+		<language>fr-FR</language>
+		
+		
+		
+			<copyright>6r3g &amp;copy; 2026 </copyright>
+		
+		
+			<lastBuildDate>Tue, 18 Feb 2025 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Bash</title>
+				<link>/tags/bash/</link>
+				<pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>/tags/bash/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Dig</title>
+				<link>/tags/dig/</link>
+				<pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>/tags/dig/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Dns</title>
+				<link>/tags/dns/</link>
+				<pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>/tags/dns/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Domain</title>
+				<link>/tags/domain/</link>
+				<pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>/tags/domain/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Parallel</title>
+				<link>/tags/parallel/</link>
+				<pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>/tags/parallel/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Rdap</title>
+				<link>/tags/rdap/</link>
+				<pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>/tags/rdap/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Whois</title>
+				<link>/tags/whois/</link>
+				<pubDate>Tue, 18 Feb 2025 00:00:00 +0000</pubDate>
+				<guid>/tags/whois/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ad</title>
+				<link>/tags/ad/</link>
+				<pubDate>Tue, 08 Oct 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/ad/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Tiering</title>
+				<link>/tags/tiering/</link>
+				<pubDate>Tue, 08 Oct 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/tiering/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Forensic</title>
+				<link>/tags/forensic/</link>
+				<pubDate>Wed, 25 Sep 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/forensic/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Postmortem</title>
+				<link>/tags/postmortem/</link>
+				<pubDate>Wed, 25 Sep 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/postmortem/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Chrome</title>
+				<link>/tags/chrome/</link>
+				<pubDate>Fri, 05 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/chrome/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Edge</title>
+				<link>/tags/edge/</link>
+				<pubDate>Fri, 05 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/edge/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Firefox</title>
+				<link>/tags/firefox/</link>
+				<pubDate>Fri, 05 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/firefox/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Kerberos</title>
+				<link>/tags/kerberos/</link>
+				<pubDate>Fri, 05 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/kerberos/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ntlm</title>
+				<link>/tags/ntlm/</link>
+				<pubDate>Fri, 05 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/ntlm/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Popup</title>
+				<link>/tags/popup/</link>
+				<pubDate>Fri, 05 Jul 2024 00:00:00 +0000</pubDate>
+				<guid>/tags/popup/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Chisel</title>
+				<link>/tags/chisel/</link>
+				<pubDate>Wed, 30 Aug 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/chisel/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Htb</title>
+				<link>/tags/htb/</link>
+				<pubDate>Wed, 30 Aug 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/htb/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Lfi</title>
+				<link>/tags/lfi/</link>
+				<pubDate>Wed, 30 Aug 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/lfi/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Neo4j</title>
+				<link>/tags/neo4j/</link>
+				<pubDate>Wed, 30 Aug 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/neo4j/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Onlyforyou</title>
+				<link>/tags/onlyforyou/</link>
+				<pubDate>Wed, 30 Aug 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/onlyforyou/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Sqli</title>
+				<link>/tags/sqli/</link>
+				<pubDate>Wed, 30 Aug 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/sqli/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Doas</title>
+				<link>/tags/doas/</link>
+				<pubDate>Thu, 15 Jun 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/doas/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Soccer</title>
+				<link>/tags/soccer/</link>
+				<pubDate>Thu, 15 Jun 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/soccer/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Sqlmap</title>
+				<link>/tags/sqlmap/</link>
+				<pubDate>Thu, 15 Jun 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/sqlmap/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Tiny</title>
+				<link>/tags/tiny/</link>
+				<pubDate>Thu, 15 Jun 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/tiny/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Websocket</title>
+				<link>/tags/websocket/</link>
+				<pubDate>Thu, 15 Jun 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/websocket/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Pdfkit</title>
+				<link>/tags/pdfkit/</link>
+				<pubDate>Sat, 20 May 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/pdfkit/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Precious</title>
+				<link>/tags/precious/</link>
+				<pubDate>Sat, 20 May 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/precious/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ruby</title>
+				<link>/tags/ruby/</link>
+				<pubDate>Sat, 20 May 2023 00:00:00 +0000</pubDate>
+				<guid>/tags/ruby/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Automator</title>
+				<link>/tags/automator/</link>
+				<pubDate>Wed, 15 Dec 2021 00:00:00 +0000</pubDate>
+				<guid>/tags/automator/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Ifttt</title>
+				<link>/tags/ifttt/</link>
+				<pubDate>Wed, 15 Dec 2021 00:00:00 +0000</pubDate>
+				<guid>/tags/ifttt/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Obsidian</title>
+				<link>/tags/obsidian/</link>
+				<pubDate>Wed, 15 Dec 2021 00:00:00 +0000</pubDate>
+				<guid>/tags/obsidian/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Pocket</title>
+				<link>/tags/pocket/</link>
+				<pubDate>Wed, 15 Dec 2021 00:00:00 +0000</pubDate>
+				<guid>/tags/pocket/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Twitter</title>
+				<link>/tags/twitter/</link>
+				<pubDate>Wed, 15 Dec 2021 00:00:00 +0000</pubDate>
+				<guid>/tags/twitter/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Cap</title>
+				<link>/tags/cap/</link>
+				<pubDate>Fri, 06 Aug 2021 00:00:00 +0000</pubDate>
+				<guid>/tags/cap/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Pcap</title>
+				<link>/tags/pcap/</link>
+				<pubDate>Fri, 06 Aug 2021 00:00:00 +0000</pubDate>
+				<guid>/tags/pcap/</guid>
+				<description></description>
+			</item>
+			<item>
+				<title>Python</title>
+				<link>/tags/python/</link>
+				<pubDate>Fri, 06 Aug 2021 00:00:00 +0000</pubDate>
+				<guid>/tags/python/</guid>
+				<description></description>
+			</item>
+	</channel>
+</rss>
