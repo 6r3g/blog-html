@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
 <meta name="author" content="6r3g">
-<meta name="description" content="Clean and simple blog">
+<meta name="description" content="Un souci souvent rencontré dans la mise en place d&#39;une authentification Kerberos sur une application web. Dans le cas où cette application est aussi accédée par des utilisateurs dont on ne maitrise pas l&#39;environnement de A à Z (accès, poste, navigateur) on rencontre cette fameuse popup dont on se passerait bien...">
 <meta name="keywords" content="ad, kerberos, ntlm, popup, chrome, edge, firefox">
 <title>Un &#34;popup&#34; dans la chaussure | BLOG.6R3G.FR</title>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -101,6 +101,8 @@
   <li><a href="/tags/edge/">#edge</a></li>
   <li><a href="/tags/firefox/">#firefox</a></li>
 </ul>
+	<h2 class="nocount" id="abstract">Résumé</h2>
+	<p>Un souci souvent rencontré dans la mise en place d&rsquo;une authentification Kerberos sur une application web. Dans le cas où cette application est aussi accédée par des utilisateurs dont on ne maitrise pas l&rsquo;environnement de A à Z (accès, poste, navigateur) on rencontre cette fameuse popup dont on se passerait bien&hellip;</p>
 	<h2 class="nocount" id="status">Statut de ce document</h2>
 	<p>Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme.
 	</p>
@@ -116,8 +118,7 @@
 </section>
 
 <section class="content">
-	<h1 id="un-popup-dans-la-chaussure">Un &ldquo;popup&rdquo; dans la chaussure<a class="pil" href="#un-popup-dans-la-chaussure" aria-label="Lien vers cette section">§</a></h1><p>Un souci souvent rencontré dans la mise en place d&rsquo;une authentification Kerberos sur une application web. Dans le cas où cette application est aussi accédée par des utilisateurs dont on ne maitrise pas l&rsquo;environnement de A à Z (accès, poste, navigateur) on rencontre cette fameuse popup dont on se passerait bien&hellip;</p>
-<h2 id="contexte">Contexte<a class="pil" href="#contexte" aria-label="Lien vers cette section">§</a></h2><p>Une application web est configurée pour authentifier l&rsquo;utilisateur via le protocole Kerberos, en cas d&rsquo;échec l&rsquo;utilisateur doit être redirigé vers la page d&rsquo;authentification par formulaire. L&rsquo;enchaînement de ces étapes définit la chaîne d&rsquo;authentification. Il s&rsquo;agit de la chaîne d&rsquo;authentification normale et attendue dans un environnement maitrisé (poste utilisateur, navigateur, réseau, domaine active directory)</p>
+	<h2 id="contexte">Contexte<a class="pil" href="#contexte" aria-label="Lien vers cette section">§</a></h2><p>Une application web est configurée pour authentifier l&rsquo;utilisateur via le protocole Kerberos, en cas d&rsquo;échec l&rsquo;utilisateur doit être redirigé vers la page d&rsquo;authentification par formulaire. L&rsquo;enchaînement de ces étapes définit la chaîne d&rsquo;authentification. Il s&rsquo;agit de la chaîne d&rsquo;authentification normale et attendue dans un environnement maitrisé (poste utilisateur, navigateur, réseau, domaine active directory)</p>
 <p>Mais entre ces deux étapes attendues, sur les navigateurs dont le moteur est Chromium donc tout sauf Firefox et Safari finalement, l&rsquo;utilisateur se voit présenter une fenêtre de type popup d&rsquo;authentification (intempestive et inutile) car :</p>
 <ul>
 <li>Si il saisit ses informations d&rsquo;authentification (nom d&rsquo;utilisateur et mot de passe) et qu&rsquo;il valide, il n&rsquo;est pas authentifié mais passe bien à la page d&rsquo;authentification par formulaire,</li>

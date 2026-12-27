@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
 <meta name="author" content="6r3g">
-<meta name="description" content="Clean and simple blog">
+<meta name="description" content="**Cap** était ma première machine sur HackTheBox, classée easy il fallait naviguer dans l&#39;application web, exploiter une IDOR pour récupérer un fichier `.pcap` dont le contenu faisait apparaître des identifiants en clair, permettant d&#39;accéder au flag user. Pour le flag root, il fallait exploiter la capacité `CAP_SETUID` du binaire Python pour l&#39;élevation de privilège.">
 <meta name="keywords" content="htb, pcap, cap, python">
 <title>HTB - Cap | BLOG.6R3G.FR</title>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -98,6 +98,8 @@
   <li><a href="/tags/cap/">#cap</a></li>
   <li><a href="/tags/python/">#python</a></li>
 </ul>
+	<h2 class="nocount" id="abstract">Résumé</h2>
+	<p><strong>Cap</strong> était ma première machine sur HackTheBox, classée easy il fallait naviguer dans l&rsquo;application web, exploiter une IDOR pour récupérer un fichier <code>.pcap</code> dont le contenu faisait apparaître des identifiants en clair, permettant d&rsquo;accéder au flag user. Pour le flag root, il fallait exploiter la capacité <code>CAP_SETUID</code> du binaire Python pour l&rsquo;élevation de privilège.</p>
 	<h2 class="nocount" id="status">Statut de ce document</h2>
 	<p>Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme.
 	</p>
@@ -116,8 +118,7 @@
 </section>
 
 <section class="content">
-	<p><strong>Cap</strong> était ma première machine sur HackTheBox, classée easy il fallait naviguer dans l&rsquo;application web, exploiter une IDOR pour récupérer un fichier <code>.pcap</code> dont le contenu faisait apparaître des identifiants en clair, permettant d&rsquo;accéder au flag user. Pour le flag root, il fallait exploiter la capacité <code>CAP_SETUID</code> du binaire Python pour l&rsquo;élevation de privilège.</p>
-<h2 id="reconaissance">Reconaissance<a class="pil" href="#reconaissance" aria-label="Lien vers cette section">§</a></h2><h3 id="nmap">Nmap<a class="pil" href="#nmap" aria-label="Lien vers cette section">§</a></h3><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">nmap</span> <span class="l">-sCV</span> 10.10.10.245
+	<h2 id="reconaissance">Reconaissance<a class="pil" href="#reconaissance" aria-label="Lien vers cette section">§</a></h2><h3 id="nmap">Nmap<a class="pil" href="#nmap" aria-label="Lien vers cette section">§</a></h3><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">nmap</span> <span class="l">-sCV</span> 10.10.10.245
 </span></span><span class="line"><span class="cl">
 </span></span><span class="line"><span class="cl"><span class="nf">Nmap</span> scan report for 10.10.10.245
 </span></span><span class="line"><span class="cl"><span class="nf">Host</span> is up <span class="o">(</span><span class="nf">0.11s</span> latency<span class="o">)</span>.

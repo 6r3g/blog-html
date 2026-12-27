@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, minimum-scale=1.0" />
 <meta name="author" content="6r3g">
-<meta name="description" content="Clean and simple blog">
+<meta name="description" content="Une box easy bien sympathique à étages, il fallait dans un premier temps énumérer pour accéder à une interface d&#39;administration utilisant des identifiants par défaut. Ensuite découvrir une autre appli web vulnérable à une sqli mais  via un websocket. Pour le flag root, une elevation de privilèges grâce `doas` (l&#39;alter ego de `sudo` sur BSD) et le détournement d&#39;une fonctionnalité de `dstat`.">
 <meta name="keywords" content="htb, soccer, tiny, doas, sqlmap, websocket">
 <title>HTB - Soccer | BLOG.6R3G.FR</title>
 <link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -100,6 +100,8 @@
   <li><a href="/tags/sqlmap/">#sqlmap</a></li>
   <li><a href="/tags/websocket/">#websocket</a></li>
 </ul>
+	<h2 class="nocount" id="abstract">Résumé</h2>
+	<p>Une box easy bien sympathique à étages, il fallait dans un premier temps énumérer pour accéder à une interface d&rsquo;administration utilisant des identifiants par défaut. Ensuite découvrir une autre appli web vulnérable à une sqli mais  via un websocket. Pour le flag root, une elevation de privilèges grâce <code>doas</code> (l&rsquo;alter ego de <code>sudo</code> sur BSD) et le détournement d&rsquo;une fonctionnalité de <code>dstat</code>.</p>
 	<h2 class="nocount" id="status">Statut de ce document</h2>
 	<p>Ce document est une note personnelle publiée à titre informatif. Il ne constitue pas une norme.
 	</p>
@@ -116,8 +118,7 @@
 </section>
 
 <section class="content">
-	<h1 id="abstract">Abstract<a class="pil" href="#abstract" aria-label="Lien vers cette section">§</a></h1><p>Une box easy bien sympathique à étages, il fallait dans un premier temps énumérer pour accéder à une interface d&rsquo;administration utilisant des identifiants par défaut. Ensuite découvrir une autre appli web vulnérable à une sqli mais  via un websocket. Pour le flag root, une elevation de privilèges grâce <code>doas</code> (l&rsquo;alter ego de <code>sudo</code> sur BSD) et le détournement d&rsquo;une fonctionnalité de <code>dstat</code>.</p>
-<h2 id="reconnaissance">Reconnaissance<a class="pil" href="#reconnaissance" aria-label="Lien vers cette section">§</a></h2><p>Comme d&rsquo;habitude, on commence par scanner l&rsquo;ip fournie et inspecter les services exposés.</p>
+	<h2 id="reconnaissance">Reconnaissance<a class="pil" href="#reconnaissance" aria-label="Lien vers cette section">§</a></h2><p>Comme d&rsquo;habitude, on commence par scanner l&rsquo;ip fournie et inspecter les services exposés.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="gp">$ </span><span class="nf">nmap</span> <span class="l">-p-</span> <span class="l">--min-rate</span> 10000 10.10.11.194
 </span></span><span class="line"><span class="cl"><span class="nf">Starting</span> Nmap 7.80 <span class="o">(</span> <span class="nf">https://nmap.org</span> <span class="o">)</span> at 2023-02-24 15:00 CET
 </span></span><span class="line"><span class="cl"><span class="nf">Nmap</span> scan report for 10.10.11.194
